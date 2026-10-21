@@ -7,7 +7,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuContent,
   DropdownMenuGroup,
-  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "next-themes";
 import { SunIcon, MoonIcon, SunMoon } from "lucide-react";
@@ -50,15 +50,24 @@ const ModeToggle = () => {
         <DropdownMenuGroup>
           <DropdownMenuLabel>Appearance</DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setTheme("light")}>
-            Light
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setTheme("dark")}>
-            Dark
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setTheme("system")}>
+          <DropdownMenuCheckboxItem
+            checked={theme === "system"}
+            onClick={() => setTheme("system")}
+          >
             System
-          </DropdownMenuItem>
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem
+            checked={theme === "dark"}
+            onClick={() => setTheme("dark")}
+          >
+            Dark
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem
+            checked={theme === "light"}
+            onClick={() => setTheme("light")}
+          >
+            Light
+          </DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
