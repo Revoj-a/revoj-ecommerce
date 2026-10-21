@@ -1,5 +1,4 @@
 "use client";
-import { useRef, useState, useSyncExternalStore } from "react";
 
 import {
   DropdownMenu,
@@ -12,32 +11,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "next-themes";
 import { SunIcon, MoonIcon, SunMoon } from "lucide-react";
-
-const subscribe = () => () => {};
-const getSnapShot = () => true;
-const getServerSnapShot = () => false;
+import useHoverDropdown from "./hooks/use-hover-dropdown";
 
 const ModeToggle = () => {
   const { theme, setTheme } = useTheme();
-  const [open, setOpen] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const mounted = useSyncExternalStore(
-    subscribe,
-    getSnapShot,
-    getServerSnapShot,
-  );
-
-  const handleMouseEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setOpen(false);
-    }, 200);
-  };
+  const { open, setOpen, handleMouseEnter, handleMouseLeave, mounted } =
+    useHoverDropdown();
 
   if (!mounted) {
     return (
@@ -52,7 +31,7 @@ const ModeToggle = () => {
       <DropdownMenuTrigger
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-m text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-0 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
       >
         {theme === "system" ? (
           <SunMoon className="h-5 w-5" />
