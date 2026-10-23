@@ -11,28 +11,33 @@ const ProductImages = ({ images }: Props) => {
   const [current, setCurrent] = useState(0);
 
   return (
-    <div className="space-y-4 max-w-full overflow-hidden">
-      <div className="w-full relative">
-        <Image
-          src={images[current]}
-          alt="product image"
-          width={1000}
-          height={1000}
-          className="w-full h-auto max-h-125 min-h-52 md:min-h-20 object-cover object-center"
-        />
-      </div>
+    <div className="space-y-4">
+      <Image
+        src={images[current]}
+        alt="product image"
+        width={1000}
+        height={1000}
+        className="min-h-125 object-cover object-center"
+      />
+
       <div className="flex">
         {images.map((image, index) => (
-          <div
-            key={image}
+          <button
+            type="button"
+            key={`${image}-${index}`}
             onClick={() => setCurrent(index)}
             className={cn(
               "border mr-2 cursor-pointer hover:border-blue-800",
               current === index && "border-blue-700",
             )}
           >
-            <Image src={image} alt="image" height={100} width={100} />
-          </div>
+            <Image
+              src={image}
+              alt={`product thumbnail ${index + 1}`}
+              height={100}
+              width={100}
+            />
+          </button>
         ))}
       </div>
     </div>
