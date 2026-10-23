@@ -8,7 +8,7 @@ export interface Product {
   images: string[];
   price: number | string | Decimal;
   brand: string;
-  rating: number | Decimal;
+  rating: number;
   numReviews: number;
   stock: number;
   isFeatured: boolean;
