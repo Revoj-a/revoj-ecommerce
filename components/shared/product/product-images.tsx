@@ -11,16 +11,18 @@ const ProductImages = ({ images }: Props) => {
   const [current, setCurrent] = useState(0);
 
   return (
-    <div className="space-y-4">
-      <Image
-        src={images[current]}
-        alt="product image"
-        width={1000}
-        height={1000}
-        className="min-h-125 object-cover object-center"
-      />
-
-      <div className="flex">
+    <div className="space-y-4 w-full flex flex-col items-center">
+      <div className="w-full relative aspect-square max-h-125 overflow-hidden rounded-lg bg-secondary flex items-center justify-center">
+        <Image
+          src={images[current]}
+          alt="product image"
+          width={1000}
+          height={1000}
+          className="w-full h-full object-cover object-center"
+          loading="eager"
+        />
+      </div>
+      <div className="flex flex-wrap justify-center gap-2">
         {images.map((image, index) => (
           <button
             type="button"
