@@ -7,16 +7,16 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { signInWithCredentials } from "@/lib/actions/user.actions";
 import { Button } from "@/components/ui/button";
-import { useSearchParams } from "next/navigation";
 
-const SignInForm = () => {
+interface SignInFormProps {
+  callbackUrl: string;
+}
+
+const SignInForm = ({ callbackUrl }: SignInFormProps) => {
   const [data, action, isPending] = useActionState(signInWithCredentials, {
     success: false,
     message: "",
   });
-
-  const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/";
 
   return (
     <form action={action}>

@@ -22,11 +22,12 @@ const SignInPage = async (props: {
     callbackUrl: string;
   }>;
 }) => {
-  const { callbackUrl } = await props.searchParams;
+  const searchParams = await props.searchParams;
+  const callbackUrl = searchParams.callbackUrl || "/";
   const session = await auth();
 
   if (session) {
-    return redirect(callbackUrl || "/");
+    return redirect(callbackUrl);
   }
 
   return (
@@ -49,7 +50,7 @@ const SignInPage = async (props: {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <SignInForm />
+          <SignInForm callbackUrl={callbackUrl} />
         </CardContent>
       </Card>
     </div>
