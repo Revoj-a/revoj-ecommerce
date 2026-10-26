@@ -17,11 +17,16 @@ export const metadata: Metadata = {
   title: "Sign In",
 };
 
-const SignInPage = async () => {
+const SignInPage = async (props: {
+  searchParams: Promise<{
+    callbackUrl: string;
+  }>;
+}) => {
+  const { callbackUrl } = await props.searchParams;
   const session = await auth();
 
   if (session) {
-    return redirect("/");
+    return redirect(callbackUrl || "/");
   }
 
   return (
@@ -35,6 +40,7 @@ const SignInPage = async () => {
               height={100}
               alt={`${APP_NAME} logo`}
               priority={true}
+              loading="eager"
             />
           </Link>
           <CardTitle className="text-center">Sign In</CardTitle>
