@@ -24,9 +24,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.className} min-h-screen antialiased scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden`}
+      className={`${inter.className} min-h-screen antialiased`}
     >
-      <body className="min-h-screen flex flex-col scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <body className="min-h-screen flex flex-col">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
