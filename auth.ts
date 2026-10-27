@@ -53,8 +53,10 @@ export const config = {
   callbacks: {
     async session({ session, user, trigger, token }) {
       // Set the user ID from the token
-      if (session.user && token.sub) {
-        session.user.id = token.sub;
+      if (session.user && token) {
+        session.user.id = token.sub as string;
+        session.user.role = token.role as string;
+        session.user.name = token.name;
       }
 
       // If the user updated their name in the profile page, set the user name
@@ -63,6 +65,29 @@ export const config = {
       }
 
       return session;
+    },
+    async jwt({ token, user, trigger, session }) {
+      // Assign user fields to token
+      if (user) {
+        token.role = user.role;
+
+        // If user has no name then use the email
+        if (user.name === "NO_NAME") {
+          token.name = user.email!.split("@")[0];
+
+          // Update database to reflect the token name
+          await prisma.user.update({
+            where: { id: user.id },
+            data: { name: token.name },
+          });
+        }
+      }
+
+      if (trigger === "update" && session?.name) {
+        token.name = session.name;
+      }
+
+      return token;
     },
   },
 } satisfies NextAuthConfig;
