@@ -87,7 +87,7 @@ export async function signUpUser(prevState: unknown, formData: FormData) {
     ) {
       return {
         success: false,
-        message: "An account with this email already exists.",
+        message: "An account with this email already exists",
         inputs: { name, email },
       };
     }
