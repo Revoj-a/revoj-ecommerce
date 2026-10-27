@@ -5,6 +5,7 @@ import { signIn, signOut } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { hashSync } from "bcrypt-ts-edge";
 import { prisma } from "@/db/prisma";
+import { Prisma } from "@prisma/client";
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -36,28 +37,41 @@ export async function signOutUser() {
 
 // Sign up user
 export async function signUpUser(prevState: unknown, formData: FormData) {
+  const name = formData.get("name") as string;
+  const email = formData.get("email") as string;
+  const password = formData.get("password") as string;
+  const confirmPassword = formData.get("confirmPassword") as string;
   try {
-    const user = signUpFormSchema.parse({
-      name: formData.get("name"),
-      email: formData.get("email"),
-      password: formData.get("password"),
-      confirmPassword: formData.get("confirmPassword"),
+    const validationResult = signUpFormSchema.safeParse({
+      name,
+      email,
+      password,
+      confirmPassword,
     });
 
-    const plainPassword = user.password;
+    if (!validationResult.success) {
+      const firstError = validationResult.error.issues[0]?.message;
+      return {
+        success: false,
+        message: firstError || "Invalid form data",
+        inputs: { name, email },
+      };
+    }
 
-    user.password = hashSync(user.password, 10);
+    const data = validationResult.data;
+    const plainPassword = data.password;
+    const hashedPassword = hashSync(data.password, 10);
 
     await prisma.user.create({
       data: {
-        name: user.name,
-        email: user.email,
-        password: user.password,
+        name: data.name,
+        email: data.email,
+        password: hashedPassword,
       },
     });
 
     await signIn("credentials", {
-      email: user.email,
+      email: data.email,
       password: plainPassword,
     });
 
@@ -66,6 +80,22 @@ export async function signUpUser(prevState: unknown, formData: FormData) {
     if (isRedirectError(error)) {
       throw error;
     }
-    return { success: false, message: "User was not registered" };
+
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return {
+        success: false,
+        message: "An account with this email already exists.",
+        inputs: { name, email },
+      };
+    }
+
+    return {
+      success: false,
+      message: "Something went wrong. Please try again.",
+      inputs: { name, email },
+    };
   }
 }

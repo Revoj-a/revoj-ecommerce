@@ -16,6 +16,7 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
   const [data, action, isPending] = useActionState(signUpUser, {
     success: false,
     message: "",
+    inputs: signUpDefaultValues,
   });
 
   return (
@@ -28,9 +29,8 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
             id="name"
             name="name"
             type="text"
-            required
             autoComplete="name"
-            defaultValue={signUpDefaultValues.name}
+            defaultValue={data?.inputs?.name ?? signUpDefaultValues.name}
           />
         </div>
         <div>
@@ -38,10 +38,9 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
           <Input
             id="email"
             name="email"
-            type="email"
-            required
+            type="text"
             autoComplete="email"
-            defaultValue={signUpDefaultValues.email}
+            defaultValue={data?.inputs?.email ?? signUpDefaultValues.email}
           />
         </div>
         <div>
@@ -52,7 +51,6 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
             type="password"
             required
             autoComplete="password"
-            defaultValue={signUpDefaultValues.password}
           />
         </div>
         <div>
@@ -63,7 +61,6 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
             type="password"
             required
             autoComplete="confirmPassword"
-            defaultValue={signUpDefaultValues.confirmPassword}
           />
         </div>
         <div>
