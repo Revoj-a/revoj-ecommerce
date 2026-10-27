@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { signUpUser } from "@/lib/actions/user.actions";
 import { Button } from "@/components/ui/button";
+import PasswordInputToggle from "@/components/password-input-toggle";
 
 interface SignUpFormProps {
   callbackUrl: string;
@@ -44,22 +45,18 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
           />
         </div>
         <div>
-          <Label htmlFor="password">Password</Label>
-          <Input
+          <PasswordInputToggle
             id="password"
             name="password"
-            type="password"
-            required
+            label="Password"
             autoComplete="password"
           />
         </div>
         <div>
-          <Label htmlFor="password">Confirm Password</Label>
-          <Input
+          <PasswordInputToggle
             id="confirmPassword"
             name="confirmPassword"
-            type="password"
-            required
+            label="Confirm Password"
             autoComplete="confirmPassword"
           />
         </div>
