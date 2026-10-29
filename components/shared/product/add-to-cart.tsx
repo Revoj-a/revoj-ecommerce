@@ -28,7 +28,7 @@ const AddToCart = ({ item }: CartItemProps) => {
     }
 
     toast({
-      description: `${item.name} added to cart`,
+      description: res.message,
       action: (
         <ToastAction
           render={
