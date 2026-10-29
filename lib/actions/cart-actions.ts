@@ -1,10 +1,27 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { CartItem, cartItemSchema } from "../validators";
+import { CartItem, cartItemSchema, insertCartSchema } from "../validators";
 import { auth } from "@/auth";
 import { prisma } from "@/db/prisma";
-import { convertToPlainObject } from "../utils";
+import { convertToPlainObject, round2Decimal } from "../utils";
+import { revalidatePath } from "next/cache";
+
+const calcPrice = (items: CartItem[]) => {
+  const itemsPrice = round2Decimal(
+      items.reduce((acc, item) => acc + Number(item.price) * item.qty, 0),
+    ),
+    shippingPrice = round2Decimal(itemsPrice > 100 ? 0 : 10),
+    taxPrice = round2Decimal(0.15 * itemsPrice),
+    totalPrice = round2Decimal(itemsPrice + taxPrice + shippingPrice);
+
+  return {
+    itemsPrice: itemsPrice.toFixed(2),
+    shippingPrice: shippingPrice.toFixed(2),
+    taxPrice: taxPrice.toFixed(2),
+    totalPrice: totalPrice.toFixed(2),
+  };
+};
 
 export async function addItemToCart(data: CartItem) {
   try {
@@ -26,17 +43,29 @@ export async function addItemToCart(data: CartItem) {
       where: { id: item.productId },
     });
 
-    console.log({
-      "Session Cart ID": sessionCartId,
-      "User ID": userId,
-      "Item Requested": item,
-      "Product Found": product,
-    });
+    if (!product) throw new Error("Product not Found");
 
-    return {
-      success: true,
-      message: "Item added to cart",
-    };
+    if (!cart) {
+      const newCart = insertCartSchema.parse({
+        userId: userId,
+        items: [item],
+        sessionCartId: sessionCartId,
+        ...calcPrice([item]),
+      });
+
+      // Add to database
+      await prisma.cart.create({
+        data: newCart,
+      });
+
+      // Revalidate the page
+      revalidatePath(`/product/${product.slug}`);
+
+      return {
+        success: true,
+        message: "Item added to cart",
+      };
+    }
   } catch (error) {
     return {
       success: false,
