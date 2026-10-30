@@ -4,7 +4,11 @@ import { cookies } from "next/headers";
 import { CartItem } from "../validators";
 import { auth } from "@/auth";
 import { revalidatePath } from "next/cache";
-import { fetchUserCart, insertItemToCart } from "../services/cart-service";
+import {
+  fetchUserCart,
+  insertItemToCart,
+  removeItemFromServiceCart,
+} from "../services/cart-service";
 
 export async function addItemToCart(data: CartItem) {
   try {
@@ -44,5 +48,36 @@ export async function getMyCart() {
   } catch (error) {
     console.error("Failed to get cart:", error);
     return undefined;
+  }
+}
+
+export async function removeItemFromCart(productId: string) {
+  try {
+    const sessionCartId = (await cookies()).get("sessionCartId")?.value;
+    if (!sessionCartId) throw new Error("Cart session not found");
+
+    const session = await auth();
+    const userId = session?.user?.id ? (session.user.id as string) : undefined;
+
+    const result = await removeItemFromServiceCart(
+      userId,
+      sessionCartId,
+      productId,
+    );
+
+    revalidatePath(`/product/${result.productSlug}`);
+
+    return {
+      success: true,
+      message: result.message,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to remove item from cart",
+    };
   }
 }
