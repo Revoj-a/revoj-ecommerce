@@ -4,7 +4,7 @@ import { ShippingAddress, shippingAddressSchema } from "@/lib/validators";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/shared/header/hooks/use-toast";
 import { useTransition } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { shippingAddressDefaultValues } from "@/lib/constants";
@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Loader } from "lucide-react";
+import { updateUserAddress } from "@/lib/actions/user.actions";
 
 interface ShippingAddressProps {
   address: ShippingAddress;
@@ -36,10 +37,21 @@ const ShippingAddressForm = ({ address }: ShippingAddressProps) => {
     defaultValues: address || shippingAddressDefaultValues,
   });
 
-  const onSubmit = (values: ShippingAddressValues) => {
+  const onSubmit: SubmitHandler<z.infer<typeof shippingAddressSchema>> = async (
+    values,
+  ) => {
     startTransition(async () => {
-      console.log(values);
-      return;
+      const res = await updateUserAddress(values);
+
+      if (!res.success) {
+        toast({
+          variant: "destructive",
+          description: res.message,
+        });
+
+        return;
+      }
+      router.push("/payment-method");
     });
   };
 
