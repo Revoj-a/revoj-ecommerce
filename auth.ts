@@ -5,6 +5,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { compareSync } from "bcrypt-ts-edge";
 import type { NextAuthConfig } from "next-auth";
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
 export const config = {
   pages: {
@@ -70,6 +71,7 @@ export const config = {
     async jwt({ token, user, trigger, session }) {
       // Assign user fields to token
       if (user) {
+        token.id = user.id;
         token.role = user.role;
 
         // If user has no name then use the email
@@ -82,6 +84,41 @@ export const config = {
             data: { name: token.name },
           });
         }
+
+        if (trigger === "signIn" || trigger === "signUp") {
+          const cookiesObject = await cookies();
+          const sessionCartId = cookiesObject.get("sessionCartId")?.value;
+
+          if (sessionCartId) {
+            const sessionCart = await prisma.cart.findFirst({
+              where: { sessionCartId },
+            });
+
+            if (sessionCart) {
+              const existingUserCart = await prisma.cart.findFirst({
+                where: { userId: user.id },
+              });
+
+              if (existingUserCart) {
+                if (existingUserCart.id !== sessionCart.id) {
+                  await prisma.cart.delete({
+                    where: { id: existingUserCart.id },
+                  });
+
+                  await prisma.cart.update({
+                    where: { id: sessionCart.id },
+                    data: { userId: user.id },
+                  });
+                }
+              } else {
+                await prisma.cart.update({
+                  where: { id: sessionCart.id },
+                  data: { userId: user.id },
+                });
+              }
+            }
+          }
+        }
       }
 
       if (trigger === "update" && session?.name) {
@@ -91,6 +128,20 @@ export const config = {
       return token;
     },
     authorized({ request, auth }) {
+      const protectedPaths = [
+        /\/shipping-address/,
+        /\/payment-method/,
+        /\/place-order/,
+        /\/profile/,
+        /\/user\/(.*)/,
+        /\/order\/(.*)/,
+        /\/admin/,
+      ];
+
+      const { pathname } = request.nextUrl;
+
+      if (!auth && protectedPaths.some((p) => p.test(pathname))) return false;
+
       if (!request.cookies.get("sessionCartId")) {
         const sessionCartId = crypto.randomUUID();
 

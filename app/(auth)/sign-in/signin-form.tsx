@@ -31,6 +31,7 @@ const SignInForm = ({ callbackUrl }: SignInFormProps) => {
             required
             autoComplete="email"
             defaultValue={signInDefaultValues.email}
+            suppressHydrationWarning
           />
         </div>
         <div>
@@ -40,8 +41,9 @@ const SignInForm = ({ callbackUrl }: SignInFormProps) => {
             name="password"
             type="password"
             required
-            autoComplete="password"
+            autoComplete="current-password"
             defaultValue={signInDefaultValues.password}
+            suppressHydrationWarning
           />
         </div>
         <div>
@@ -50,6 +52,7 @@ const SignInForm = ({ callbackUrl }: SignInFormProps) => {
             disabled={isPending}
             className="w-full"
             variant="default"
+            suppressHydrationWarning
           >
             {isPending ? "Signing In..." : "Sign In"}
           </Button>
