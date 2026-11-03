@@ -71,5 +71,17 @@ export const insertCartSchema = z.object({
   userId: z.string().optional().nullable(),
 });
 
+// Shipping address validation schema
+export const shippingAddressSchema = z.object({
+  fullName: z.string().min(2, "Name must be at least 2 characters"),
+  streetAddress: z.string().min(3, "Street address is required"),
+  city: z.string().min(2, "City is required"),
+  postalCode: z.string().min(3, "Postal code is required"),
+  country: z.string().min(2, "Country is required"),
+  lat: z.number().optional(),
+  lng: z.number().optional(),
+});
+
 export type Cart = z.infer<typeof insertCartSchema>;
 export type CartItem = z.infer<typeof cartItemSchema>;
+export type ShippingAddress = z.infer<typeof shippingAddressSchema>;
