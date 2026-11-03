@@ -95,14 +95,27 @@ export const config = {
             });
 
             if (sessionCart) {
-              await prisma.cart.deleteMany({
+              const existingUserCart = await prisma.cart.findFirst({
                 where: { userId: user.id },
               });
 
-              await prisma.cart.update({
-                where: { id: sessionCart.id },
-                data: { userId: user.id },
-              });
+              if (existingUserCart) {
+                if (existingUserCart.id !== sessionCart.id) {
+                  await prisma.cart.delete({
+                    where: { id: existingUserCart.id },
+                  });
+
+                  await prisma.cart.update({
+                    where: { id: sessionCart.id },
+                    data: { userId: user.id },
+                  });
+                }
+              } else {
+                await prisma.cart.update({
+                  where: { id: sessionCart.id },
+                  data: { userId: user.id },
+                });
+              }
             }
           }
         }
@@ -115,6 +128,20 @@ export const config = {
       return token;
     },
     authorized({ request, auth }) {
+      const protectedPaths = [
+        /\/shipping-address/,
+        /\/payment-method/,
+        /\/place-order/,
+        /\/profile/,
+        /\/user\/(.*)/,
+        /\/order\/(.*)/,
+        /\/admin/,
+      ];
+
+      const { pathname } = request.nextUrl;
+
+      if (!auth && protectedPaths.some((p) => p.test(pathname))) return false;
+
       if (!request.cookies.get("sessionCartId")) {
         const sessionCartId = crypto.randomUUID();
 
