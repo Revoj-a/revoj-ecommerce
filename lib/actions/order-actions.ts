@@ -6,6 +6,8 @@ import { getMyCart } from "./cart-actions";
 import { getUserById } from "./user.actions";
 import { createOrderInDb } from "../services/order-service";
 import { ShippingAddress } from "../validators";
+import { prisma } from "@/db/prisma";
+import { convertToPlainObject } from "../utils";
 
 // Create order and order items
 export async function createOrder() {
@@ -64,4 +66,17 @@ export async function createOrder() {
         error instanceof Error ? error.message : "Failed to create order",
     };
   }
+}
+
+// Get order by Id
+export async function getOrderById(orderId: string) {
+  const data = await prisma.order.findFirst({
+    where: { id: orderId },
+    include: {
+      orderitems: true,
+      user: { select: { name: true, email: true } },
+    },
+  });
+
+  return convertToPlainObject(data);
 }
