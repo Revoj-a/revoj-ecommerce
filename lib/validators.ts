@@ -116,6 +116,13 @@ export const insertOrderItemSchema = z.object({
   qty: z.number(),
 });
 
+export const paymentResultSchema = z.object({
+  id: z.string(),
+  status: z.string(),
+  email_address: z.string(),
+  pricePaid: z.string(),
+});
+
 export type Cart = z.infer<typeof insertCartSchema> & {
   id: string;
 };
@@ -132,3 +139,5 @@ export type Order = z.infer<typeof insertOrderSchema> & {
   orderitems: OrderItem[];
   user: { name: string; email: string };
 };
+
+export type PaymentResult = z.infer<typeof paymentResultSchema>;
