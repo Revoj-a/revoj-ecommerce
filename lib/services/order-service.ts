@@ -5,6 +5,7 @@ import {
   insertOrderSchema,
   ShippingAddress,
 } from "../validators";
+import { paypal } from "../paypal";
 
 export async function createOrderInDb(
   userId: string,
@@ -52,4 +53,32 @@ export async function createOrderInDb(
   if (!orderId) throw new Error("Order not created");
 
   return orderId;
+}
+
+export async function createPayPalOrderInDb(orderId: string) {
+  const order = await prisma.order.findFirst({
+    where: {
+      id: orderId,
+    },
+  });
+
+  if (!order) {
+    throw new Error("Order not found");
+  }
+
+  const paypalOrder = await paypal.createOrder(Number(order.totalPrice));
+
+  await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      paymentResult: {
+        id: paypalOrder.id,
+        email_address: "",
+        status: "",
+        pricePaid: 0,
+      },
+    },
+  });
+
+  return paypalOrder.id;
 }

@@ -4,7 +4,10 @@ import { auth } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { getMyCart } from "./cart-actions";
 import { getUserById } from "./user.actions";
-import { createOrderInDb } from "../services/order-service";
+import {
+  createOrderInDb,
+  createPayPalOrderInDb,
+} from "../services/order-service";
 import { ShippingAddress } from "../validators";
 import { prisma } from "@/db/prisma";
 import { convertToPlainObject } from "../utils";
@@ -79,4 +82,26 @@ export async function getOrderById(orderId: string) {
   });
 
   return convertToPlainObject(data);
+}
+
+// Create a new paypal order
+export async function createPayPalOrder(orderId: string) {
+  try {
+    const paypalOrderId = await createPayPalOrderInDb(orderId);
+
+    return {
+      success: true,
+      message: "PayPal order created successfully",
+      data: paypalOrderId,
+    };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to create PayPal order",
+    };
+  }
 }
