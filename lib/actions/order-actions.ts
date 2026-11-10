@@ -5,12 +5,14 @@ import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { getMyCart } from "./cart-actions";
 import { getUserById } from "./user.actions";
 import {
+  approvePayPalOrderInDb,
   createOrderInDb,
   createPayPalOrderInDb,
 } from "../services/order-service";
 import { ShippingAddress } from "../validators";
 import { prisma } from "@/db/prisma";
 import { convertToPlainObject } from "../utils";
+import { revalidatePath } from "next/cache";
 
 // Create order and order items
 export async function createOrder() {
@@ -102,6 +104,26 @@ export async function createPayPalOrder(orderId: string) {
         error instanceof Error
           ? error.message
           : "Failed to create PayPal order",
+    };
+  }
+}
+
+export async function approvePaypalOrder(
+  orderId: string,
+  data: { orderID: string },
+) {
+  try {
+    await approvePayPalOrderInDb(orderId, data.orderID);
+
+    revalidatePath(`/order/${orderId}`);
+
+    return { success: true, message: "Your order has been paid" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to accept order",
     };
   }
 }
