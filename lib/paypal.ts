@@ -16,7 +16,7 @@ export const paypal = {
         purchase_units: [
           {
             amount: {
-              currency_code: "PHP",
+              currency_code: "USD",
               value: price,
             },
           },

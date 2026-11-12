@@ -14,12 +14,18 @@ import { formatCurrency, formatDateTime, formatId } from "@/lib/utils";
 import { Order } from "@/lib/validators";
 import Link from "next/link";
 import Image from "next/image";
+import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
+import {
+  PrintLoadingState,
+  usePayPalHandlers,
+} from "@/hooks/usePayPalHandlers";
 
 interface OrderDetailsProps {
   order: Order;
+  paypalClientId: string;
 }
 
-const OrderDetailsTable = ({ order }: OrderDetailsProps) => {
+const OrderDetailsTable = ({ order, paypalClientId }: OrderDetailsProps) => {
   const {
     id,
     shippingAddress,
@@ -34,6 +40,10 @@ const OrderDetailsTable = ({ order }: OrderDetailsProps) => {
     paidAt,
     deliveredAt,
   } = order;
+
+  const { handleCreatePayPalOrder, handleApprovePayPalOrder } =
+    usePayPalHandlers(order.id);
+
   return (
     <>
       <h1 className="py-4 text-2xl">Order {formatId(id)}</h1>
@@ -138,6 +148,17 @@ const OrderDetailsTable = ({ order }: OrderDetailsProps) => {
                 <div>Total</div>
                 <div>{formatCurrency(totalPrice)}</div>
               </div>
+              {!isPaid && paymentMethod === "PayPal" && (
+                <div>
+                  <PayPalScriptProvider options={{ clientId: paypalClientId }}>
+                    <PrintLoadingState />
+                    <PayPalButtons
+                      createOrder={handleCreatePayPalOrder}
+                      onApprove={handleApprovePayPalOrder}
+                    />
+                  </PayPalScriptProvider>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
