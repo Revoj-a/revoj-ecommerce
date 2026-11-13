@@ -8,11 +8,13 @@ import {
   approvePayPalOrderInDb,
   createOrderInDb,
   createPayPalOrderInDb,
+  getOrdersByUser,
 } from "../services/order-service";
 import { ShippingAddress } from "../validators";
 import { prisma } from "@/db/prisma";
 import { convertToPlainObject } from "../utils";
 import { revalidatePath } from "next/cache";
+import { PAGE_SIZE } from "../constants";
 
 // Create order and order items
 export async function createOrder() {
@@ -125,5 +127,27 @@ export async function approvePaypalOrder(
       message:
         error instanceof Error ? error.message : "Failed to accept order",
     };
+  }
+}
+
+// Get user's orders
+export async function getMyOrders({
+  limit = PAGE_SIZE,
+  page,
+}: {
+  limit?: number;
+  page: number;
+}) {
+  try {
+    const session = await auth();
+    if (!session?.user?.id) throw new Error("User is not authorized");
+
+    const result = await getOrdersByUser(session.user.id, limit, page);
+    return result;
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    throw new Error(
+      error instanceof Error ? error.message : "Failed to fetch orders",
+    );
   }
 }

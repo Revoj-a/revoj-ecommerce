@@ -7,6 +7,7 @@ import {
   ShippingAddress,
 } from "../validators";
 import { paypal } from "../paypal";
+import { PAGE_SIZE } from "../constants";
 
 export async function createOrderInDb(
   userId: string,
@@ -142,4 +143,25 @@ export async function approvePayPalOrderInDb(
   if (!updatedOrder) throw new Error("Order not found");
 
   return updatedOrder;
+}
+
+export async function getOrdersByUser(
+  userId: string,
+  limit = PAGE_SIZE,
+  page: number,
+) {
+  const [data, dataCount] = await Promise.all([
+    prisma.order.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      take: limit,
+      skip: (page - 1) * limit,
+    }),
+
+    prisma.order.count({
+      where: { userId },
+    }),
+  ]);
+
+  return { data, totalPages: Math.ceil(dataCount / limit) };
 }
