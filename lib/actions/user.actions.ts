@@ -15,6 +15,7 @@ import { Prisma } from "@prisma/client";
 import z from "zod";
 import {
   updateUserAddressInDb,
+  updateUserInDb,
   updateUserPaymentMethodInDb,
 } from "../services/user-service";
 import { revalidatePath } from "next/cache";
@@ -173,6 +174,26 @@ export async function updateUserPaymentMethod(
         error instanceof Error
           ? error.message
           : "Failed to update payment method",
+    };
+  }
+}
+
+// Update user profile
+export async function updateProfile(user: { name: string; email: string }) {
+  try {
+    const session = await auth();
+    const userId = session?.user?.id;
+
+    if (!userId) throw new Error("User is not authorized");
+
+    await updateUserInDb(userId, user.name);
+
+    return { success: true, message: "User updated successfully" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Update user failed",
     };
   }
 }

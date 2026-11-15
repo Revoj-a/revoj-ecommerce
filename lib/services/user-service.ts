@@ -24,3 +24,18 @@ export async function updateUserPaymentMethodInDb(
 
   return updatedUser;
 }
+
+export async function updateUserInDb(userId: string, name: string) {
+  const currentUser = await prisma.user.findFirst({
+    where: { id: userId },
+  });
+
+  if (!currentUser) throw new Error("User not found");
+
+  const updatedUser = await prisma.user.update({
+    where: { id: currentUser.id },
+    data: { name },
+  });
+
+  return updatedUser;
+}
