@@ -29,7 +29,7 @@ const AdminOverviewPage = async () => {
     <div className="space-y-2">
       <h1 className="h2-bold">Dashboard</h1>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="bg-emerald-50 dark:bg-emerald-500 border-emerald-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
             <div className="relative flex h-8 w-8 items-center justify-center text-foreground">
@@ -43,7 +43,7 @@ const AdminOverviewPage = async () => {
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-blue-50 dark:bg-blue-500 border-blue-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Sales</CardTitle>
             <CreditCard />
@@ -54,7 +54,7 @@ const AdminOverviewPage = async () => {
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-violet-50 dark:bg-violet-500 border-violet-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Customers</CardTitle>
             <Users />
@@ -65,7 +65,7 @@ const AdminOverviewPage = async () => {
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-amber-50 dark:bg-amber-500 border-amber-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Products</CardTitle>
             <Barcode />
