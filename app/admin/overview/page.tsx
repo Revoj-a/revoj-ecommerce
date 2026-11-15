@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import RecentSalesTable from "@/components/shared/admin/recent-sales-table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getOrderSummary } from "@/lib/actions/admin-actions";
 import { formatCurrency, formatNumber } from "@/lib/utils";
@@ -72,6 +73,22 @@ const AdminOverviewPage = async () => {
             <div className="text-2xl font-bold">
               {formatNumber(summary.productsCount)}
             </div>
+          </CardContent>
+        </Card>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="col-span-4">
+          <CardHeader>
+            <CardTitle>Overview</CardTitle>
+          </CardHeader>
+          <CardContent>{/* CHART */}</CardContent>
+        </Card>
+        <Card className="col-span-3">
+          <CardHeader>
+            <CardTitle>Recent Sales</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <RecentSalesTable orders={summary.latestSales}></RecentSalesTable>
           </CardContent>
         </Card>
       </div>
