@@ -10,6 +10,7 @@ import {
   PhilippinePeso,
   Users,
 } from "lucide-react";
+import Charts from "./charts";
 
 export const metadata = {
   title: "Admin Dashboard",
@@ -81,7 +82,13 @@ const AdminOverviewPage = async () => {
           <CardHeader>
             <CardTitle>Overview</CardTitle>
           </CardHeader>
-          <CardContent>{/* CHART */}</CardContent>
+          <CardContent>
+            <Charts
+              data={{
+                salesData: summary.salesData,
+              }}
+            />
+          </CardContent>
         </Card>
         <Card className="col-span-3">
           <CardHeader>
