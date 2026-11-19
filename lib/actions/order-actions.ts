@@ -8,6 +8,7 @@ import {
   approvePayPalOrderInDb,
   createOrderInDb,
   createPayPalOrderInDb,
+  getAllOrdersData,
   getOrdersByUser,
 } from "../services/order-service";
 import { ShippingAddress } from "../validators";
@@ -144,6 +145,31 @@ export async function getMyOrders({
 
     const result = await getOrdersByUser(session.user.id, limit, page);
     return result;
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    throw new Error(
+      error instanceof Error ? error.message : "Failed to fetch orders",
+    );
+  }
+}
+
+// Get all orders
+export async function getAllOrders({
+  limit = PAGE_SIZE,
+  page,
+}: {
+  limit?: number;
+  page: number;
+}) {
+  try {
+    const session = await auth();
+
+    if (!session?.user) throw new Error("User is unauthorized");
+
+    if (session?.user?.role !== "admin")
+      throw new Error("Admin access required");
+
+    return await getAllOrdersData({ limit, page });
   } catch (error) {
     if (isRedirectError(error)) throw error;
     throw new Error(

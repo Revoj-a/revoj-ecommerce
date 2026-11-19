@@ -165,3 +165,31 @@ export async function getOrdersByUser(
 
   return { data, totalPages: Math.ceil(dataCount / limit) };
 }
+
+export async function getAllOrdersData({
+  limit = PAGE_SIZE,
+  page,
+}: {
+  limit?: number;
+  page: number;
+}) {
+  const safePage = Math.max(1, page);
+  const safeLimit = Math.max(1, limit);
+
+  const [data, dataCount] = await Promise.all([
+    prisma.order.findMany({
+      orderBy: { createdAt: "desc" },
+      take: safeLimit,
+      skip: (safePage - 1) * safeLimit,
+      include: {
+        user: { select: { name: true } },
+      },
+    }),
+    prisma.order.count(),
+  ]);
+
+  return {
+    data,
+    totalPages: Math.ceil(dataCount / safeLimit),
+  };
+}
