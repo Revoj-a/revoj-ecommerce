@@ -9,9 +9,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getAllOrders } from "@/lib/actions/order-actions";
+import { deleteOrder, getAllOrders } from "@/lib/actions/order-actions";
 import { formatCurrency, formatDateTime, formatId } from "@/lib/utils";
 import Link from "next/link";
+import DeleteDialog from "@/components/shared/delete-dialog";
 
 export const metadata = {
   title: "Admin Orders",
@@ -68,6 +69,10 @@ const AdminOrdersPage = async (props: {
                   <Button asChild size="sm">
                     <Link href={`/order/${order.id}`}>Details</Link>
                   </Button>
+                  <DeleteDialog
+                    id={order.id}
+                    action={deleteOrder}
+                  ></DeleteDialog>
                 </TableCell>
               </TableRow>
             ))}
