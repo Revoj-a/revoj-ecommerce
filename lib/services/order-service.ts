@@ -193,3 +193,70 @@ export async function getAllOrdersData({
     totalPages: Math.ceil(dataCount / safeLimit),
   };
 }
+
+export async function markOrderAsPaidInDb({
+  orderId,
+  paymentResult,
+}: {
+  orderId: string;
+  paymentResult?: PaymentResult;
+}) {
+  const order = await prisma.order.findFirst({
+    where: { id: orderId },
+    include: { orderitems: true },
+  });
+
+  if (!order) throw new Error("Order not found");
+
+  if (order.isPaid) throw new Error("Order is already paid");
+
+  await prisma.$transaction(async (tx) => {
+    for (const item of order.orderitems) {
+      await tx.product.update({
+        where: { id: item.productId },
+        data: { stock: { decrement: item.qty } },
+      });
+    }
+
+    await tx.order.update({
+      where: { id: orderId },
+      data: {
+        isPaid: true,
+        paidAt: new Date(),
+        ...(paymentResult ? { paymentResult } : {}),
+      },
+    });
+  });
+
+  const updatedOrder = await prisma.order.findFirst({
+    where: { id: orderId },
+    include: {
+      orderitems: true,
+      user: { select: { name: true, email: true } },
+    },
+  });
+
+  if (!updatedOrder) {
+    throw new Error("Order not found");
+  }
+
+  return updatedOrder;
+}
+
+export async function markOrderAsDeliveredInDb(orderId: string) {
+  const order = await prisma.order.findFirst({
+    where: { id: orderId },
+  });
+
+  if (!order) throw new Error("Order not found");
+
+  if (!order.isPaid) throw new Error("Order is not paid");
+
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      isDelivered: true,
+      deliveredAt: new Date(),
+    },
+  });
+}

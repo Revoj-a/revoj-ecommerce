@@ -10,6 +10,8 @@ import {
   createPayPalOrderInDb,
   getAllOrdersData,
   getOrdersByUser,
+  markOrderAsDeliveredInDb,
+  markOrderAsPaidInDb,
 } from "../services/order-service";
 import { ShippingAddress } from "../validators";
 import { prisma } from "@/db/prisma";
@@ -191,6 +193,63 @@ export async function deleteOrder(id: string) {
       success: false,
       message:
         error instanceof Error ? error.message : "Failed to delete order",
+    };
+  }
+}
+
+// Update COD order to paid
+export async function updateOrderToPaidCOD(orderId: string) {
+  try {
+    const session = await auth();
+
+    if (!session?.user) {
+      return { success: false, message: "User is not authenticated" };
+    }
+
+    if (session.user.role !== "admin") {
+      return { success: false, message: "Admin access required" };
+    }
+
+    await markOrderAsPaidInDb({ orderId });
+
+    revalidatePath(`/order/${orderId}`);
+
+    return { success: true, message: "Order marked as paid" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Failed to update COD",
+    };
+  }
+}
+
+// Update COD order to delivered
+export async function deliverOrder(orderId: string) {
+  try {
+    const session = await auth();
+
+    if (!session?.user) {
+      return { success: false, message: "User is not authorized" };
+    }
+
+    if (session.user.role !== "admin") {
+      return { success: false, message: "Admin access required" };
+    }
+
+    await markOrderAsDeliveredInDb(orderId);
+
+    revalidatePath(`/order/${orderId}`);
+
+    return { success: true, message: "Order has been marked as delivered" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Failed to update order deliver",
     };
   }
 }
