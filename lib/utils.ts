@@ -42,6 +42,12 @@ export function formatCurrency(
   return "₱0.00";
 }
 
+const NUMBER_FORMATTER = new Intl.NumberFormat("en-PH");
+
+export function formatNumber(number: number) {
+  return NUMBER_FORMATTER.format(number);
+}
+
 export function formatId(id: string) {
   return `..${id.substring(id.length - 6)}`;
 }

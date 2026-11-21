@@ -165,3 +165,98 @@ export async function getOrdersByUser(
 
   return { data, totalPages: Math.ceil(dataCount / limit) };
 }
+
+export async function getAllOrdersData({
+  limit = PAGE_SIZE,
+  page,
+}: {
+  limit?: number;
+  page: number;
+}) {
+  const safePage = Math.max(1, page);
+  const safeLimit = Math.max(1, limit);
+
+  const [data, dataCount] = await Promise.all([
+    prisma.order.findMany({
+      orderBy: { createdAt: "desc" },
+      take: safeLimit,
+      skip: (safePage - 1) * safeLimit,
+      include: {
+        user: { select: { name: true } },
+      },
+    }),
+    prisma.order.count(),
+  ]);
+
+  return {
+    data,
+    totalPages: Math.ceil(dataCount / safeLimit),
+  };
+}
+
+export async function markOrderAsPaidInDb({
+  orderId,
+  paymentResult,
+}: {
+  orderId: string;
+  paymentResult?: PaymentResult;
+}) {
+  const order = await prisma.order.findFirst({
+    where: { id: orderId },
+    include: { orderitems: true },
+  });
+
+  if (!order) throw new Error("Order not found");
+
+  if (order.isPaid) throw new Error("Order is already paid");
+
+  await prisma.$transaction(async (tx) => {
+    for (const item of order.orderitems) {
+      await tx.product.update({
+        where: { id: item.productId },
+        data: { stock: { decrement: item.qty } },
+      });
+    }
+
+    await tx.order.update({
+      where: { id: orderId },
+      data: {
+        isPaid: true,
+        paidAt: new Date(),
+        ...(paymentResult ? { paymentResult } : {}),
+      },
+    });
+  });
+
+  const updatedOrder = await prisma.order.findFirst({
+    where: { id: orderId },
+    include: {
+      orderitems: true,
+      user: { select: { name: true, email: true } },
+    },
+  });
+
+  if (!updatedOrder) {
+    throw new Error("Order not found");
+  }
+
+  return updatedOrder;
+}
+
+export async function markOrderAsDeliveredInDb(orderId: string) {
+  const order = await prisma.order.findFirst({
+    where: { id: orderId },
+  });
+
+  if (!order) throw new Error("Order not found");
+
+  if (!order.isPaid) throw new Error("Order is not paid");
+
+  return await prisma.order.update({
+    where: { id: orderId },
+    data: {
+      isDelivered: true,
+      deliveredAt: new Date(),
+    },
+  });
+}
