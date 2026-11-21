@@ -1,0 +1,55 @@
+import { Prisma } from "@prisma/client";
+import { PAGE_SIZE } from "../constants";
+import { prisma } from "@/db/prisma";
+
+export type GetAllProductsParams = {
+  query?: string;
+  limit?: number;
+  page: number;
+  category?: string;
+};
+
+export async function getAllProductsData({
+  query,
+  limit = PAGE_SIZE,
+  page,
+  category,
+}: GetAllProductsParams) {
+  const safePage = Math.max(1, page);
+  const safeLimit = Math.max(1, limit);
+  const trimmedQuery = query?.trim();
+
+  const where: Prisma.ProductWhereInput = {
+    ...(trimmedQuery
+      ? {
+          name: {
+            contains: trimmedQuery,
+            mode: "insensitive",
+          },
+        }
+      : {}),
+    ...(category && category !== "all"
+      ? {
+          category: {
+            equals: category,
+            mode: "insensitive",
+          },
+        }
+      : {}),
+  };
+
+  const [data, dataCount] = await Promise.all([
+    prisma.product.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: safeLimit,
+      skip: (safePage - 1) * safeLimit,
+    }),
+    prisma.product.count({ where }),
+  ]);
+
+  return {
+    data,
+    totalPages: Math.ceil(dataCount / safeLimit),
+  };
+}
