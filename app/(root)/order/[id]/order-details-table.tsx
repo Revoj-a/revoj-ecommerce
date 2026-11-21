@@ -19,13 +19,23 @@ import {
   PrintLoadingState,
   usePayPalHandlers,
 } from "@/hooks/usePayPalHandlers";
+import {
+  updateOrderToPaidCOD,
+  deliverOrder,
+} from "@/lib/actions/order-actions";
+import OrderStatusActionButton from "@/components/shared/order/order-status-action-button";
 
 interface OrderDetailsProps {
   order: Order;
   paypalClientId: string;
+  isAdmin: boolean;
 }
 
-const OrderDetailsTable = ({ order, paypalClientId }: OrderDetailsProps) => {
+const OrderDetailsTable = ({
+  order,
+  paypalClientId,
+  isAdmin,
+}: OrderDetailsProps) => {
   const {
     id,
     shippingAddress,
@@ -76,7 +86,7 @@ const OrderDetailsTable = ({ order, paypalClientId }: OrderDetailsProps) => {
               </p>
               {isDelivered ? (
                 <Badge variant="secondary">
-                  Paid at {formatDateTime(deliveredAt!).dateTime}
+                  Delivered at {formatDateTime(deliveredAt!).dateTime}
                 </Badge>
               ) : (
                 <Badge variant="destructive">Not Delivered</Badge>
@@ -148,6 +158,7 @@ const OrderDetailsTable = ({ order, paypalClientId }: OrderDetailsProps) => {
                 <div>Total</div>
                 <div>{formatCurrency(totalPrice)}</div>
               </div>
+              {/* PayPal Payment */}
               {!isPaid && paymentMethod === "PayPal" && (
                 <div>
                   <PayPalScriptProvider options={{ clientId: paypalClientId }}>
@@ -158,6 +169,21 @@ const OrderDetailsTable = ({ order, paypalClientId }: OrderDetailsProps) => {
                     />
                   </PayPalScriptProvider>
                 </div>
+              )}
+              {/* Cash on Delivery */}
+              {isAdmin && !isPaid && paymentMethod === "CashOnDelivery" && (
+                <OrderStatusActionButton
+                  orderId={id}
+                  label="Mark As Paid"
+                  action={updateOrderToPaidCOD}
+                />
+              )}
+              {isAdmin && isPaid && !isDelivered && (
+                <OrderStatusActionButton
+                  orderId={id}
+                  label="Mark As Delivered"
+                  action={deliverOrder}
+                />
               )}
             </CardContent>
           </Card>
