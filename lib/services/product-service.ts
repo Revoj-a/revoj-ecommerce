@@ -53,3 +53,15 @@ export async function getAllProductsData({
     totalPages: Math.ceil(dataCount / safeLimit),
   };
 }
+
+export async function deleteProductById(id: string) {
+  const productExists = await prisma.product.findFirst({
+    where: { id },
+  });
+
+  if (!productExists) throw new Error("Product not found");
+
+  return await prisma.product.delete({
+    where: { id },
+  });
+}

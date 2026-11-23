@@ -3,10 +3,13 @@ import { Product } from "@/components/shared/types";
 import { prisma } from "@/db/prisma";
 import { LATEST_PRODUCTS_LIMIT, PAGE_SIZE } from "../constants";
 import {
+  deleteProductById,
   getAllProductsData,
   GetAllProductsParams,
 } from "../services/product-service";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
+import { revalidatePath } from "next/cache";
+import { auth } from "@/auth";
 
 export async function getLatestProducts(): Promise<Product[]> {
   const data = await prisma.product.findMany({
@@ -45,6 +48,34 @@ export async function getAllProducts({
     if (isRedirectError(error)) throw error;
     throw new Error(
       error instanceof Error ? error.message : "Failed to fetch products",
+    );
+  }
+}
+
+export async function deleteProduct(id: string) {
+  try {
+    const session = await auth();
+
+    if (!session?.user) {
+      return { success: false, message: "User is not authorized" };
+    }
+
+    if (session.user.role !== "admin") {
+      return { success: false, message: "Admin access is required" };
+    }
+
+    await deleteProductById(id);
+
+    revalidatePath("/admin/products");
+
+    return {
+      success: true,
+      message: "Product deleted successfully",
+    };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    throw new Error(
+      error instanceof Error ? error.message : "Failed to delete products",
     );
   }
 }
