@@ -32,7 +32,11 @@ const AdminProductsPage = async (props: {
     <div className="space-y-2">
       <div className="flex-between">
         <h1 className="h2-bold">Products</h1>
-        <Button asChild variant="default">
+        <Button
+          asChild
+          variant="default"
+          className="bg-black hover:bg-blue-950 text-white"
+        >
           <Link href="/admin/products/create">Create Product</Link>
         </Button>
       </div>
@@ -60,7 +64,11 @@ const AdminProductsPage = async (props: {
               <TableCell>{product.stock}</TableCell>
               <TableCell>{product.rating}</TableCell>
               <TableCell className="flex gap-1">
-                <Button asChild size="sm">
+                <Button
+                  asChild
+                  size="sm"
+                  className="bg-black hover:bg-blue-950 text-white"
+                >
                   <Link href={`/admin/products/${product.id}`}>Edit</Link>
                 </Button>
                 <DeleteDialog id={product.id} action={deleteProduct} />

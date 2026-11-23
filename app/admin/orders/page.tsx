@@ -66,7 +66,11 @@ const AdminOrdersPage = async (props: {
                     : "Not Delivered"}
                 </TableCell>
                 <TableCell>
-                  <Button asChild size="sm">
+                  <Button
+                    asChild
+                    size="sm"
+                    className="bg-black hover:bg-blue-950 text-white"
+                  >
                     <Link href={`/order/${order.id}`}>Details</Link>
                   </Button>
                   <DeleteDialog

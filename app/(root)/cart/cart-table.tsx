@@ -65,7 +65,7 @@ const CartTable = ({ cart }: CartTableProps) => {
               </span>
             </div>
             <Button
-              className="w-full"
+              className="w-full bg-black hover:bg-blue-950 text-white"
               disabled={isPending}
               onClick={() =>
                 startTransition(() => router.push("/shipping-address"))

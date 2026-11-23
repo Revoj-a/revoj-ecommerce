@@ -17,7 +17,11 @@ const Menu = () => {
     <div className="flex justify-end gap-3">
       <nav className="hidden md:flex w-full max-w-xs gap-1">
         <ModeToggle />
-        <Button asChild variant="ghost">
+        <Button
+          asChild
+          variant="ghost"
+          className="bg-black hover:bg-blue-950 text-white"
+        >
           <Link href="/cart">
             <ShoppingCart /> Cart
           </Link>
@@ -39,7 +43,11 @@ const Menu = () => {
                 <span className="text-sm font-medium">Theme</span>
                 <ModeToggle />
               </div>
-              <Button asChild variant="ghost" className="w-fit justify-start">
+              <Button
+                asChild
+                variant="ghost"
+                className="w-fit justify-start bg-black hover:bg-blue-950 text-white"
+              >
                 <Link href="/cart">
                   <ShoppingCart className=" mr-2 size-4" /> Cart
                 </Link>

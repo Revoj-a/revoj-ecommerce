@@ -50,7 +50,7 @@ const SignInForm = ({ callbackUrl }: SignInFormProps) => {
           <Button
             type="submit"
             disabled={isPending}
-            className="w-full"
+            className="w-full bg-black hover:bg-blue-950 text-white"
             variant="default"
             suppressHydrationWarning
           >

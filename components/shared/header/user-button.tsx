@@ -17,7 +17,10 @@ const UserButton = async () => {
 
   if (!session) {
     return (
-      <Button asChild className="w-fit justify-start">
+      <Button
+        asChild
+        className="w-fit justify-start bg-black hover:bg-blue-950 text-white"
+      >
         <Link href="/sign-in">
           <UserIcon className="mr-2 size-4" /> Sign In
         </Link>
