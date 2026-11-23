@@ -7,11 +7,12 @@ import {
   deleteProductById,
   getAllProductsData,
   GetAllProductsParams,
+  updateProductInDb,
 } from "../services/product-service";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
-import { CreateProductInput } from "../validators";
+import { CreateProductInput, UpdateProductInput } from "../validators";
 
 export async function getLatestProducts(): Promise<Product[]> {
   const data = await prisma.product.findMany({
@@ -110,6 +111,36 @@ export async function createProduct(data: CreateProductInput) {
       success: false,
       message:
         error instanceof Error ? error.message : "Failed to create product",
+    };
+  }
+}
+
+export async function updateProduct(data: UpdateProductInput) {
+  try {
+    const session = await auth();
+
+    if (!session?.user) {
+      return { success: false, message: "User is not authorized" };
+    }
+
+    if (session.user.role !== "admin") {
+      return { success: false, message: "Admin access is required" };
+    }
+
+    await updateProductInDb(data);
+
+    revalidatePath("/admin/products");
+
+    return {
+      success: true,
+      message: "Product updated successfully",
+    };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to update product",
     };
   }
 }

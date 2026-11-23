@@ -1,7 +1,12 @@
 import { Prisma } from "@prisma/client";
 import { PAGE_SIZE } from "../constants";
 import { prisma } from "@/db/prisma";
-import { CreateProductInput, insertProductSchema } from "../validators";
+import {
+  CreateProductInput,
+  insertProductSchema,
+  UpdateProductInput,
+  updateProductSchema,
+} from "../validators";
 
 export type GetAllProductsParams = {
   query?: string;
@@ -71,6 +76,20 @@ export async function createProductInDb(data: CreateProductInput) {
   const parsedProduct = insertProductSchema.parse(data);
 
   return await prisma.product.create({
+    data: parsedProduct,
+  });
+}
+
+export async function updateProductInDb(data: UpdateProductInput) {
+  const parsedProduct = updateProductSchema.parse(data);
+  const productExists = await prisma.product.findFirst({
+    where: { id: parsedProduct.id },
+  });
+
+  if (!productExists) throw new Error("Product not found");
+
+  await prisma.product.update({
+    where: { id: parsedProduct.id },
     data: parsedProduct,
   });
 }
