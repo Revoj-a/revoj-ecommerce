@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { PAGE_SIZE } from "../constants";
 import { prisma } from "@/db/prisma";
+import { CreateProductInput, insertProductSchema } from "../validators";
 
 export type GetAllProductsParams = {
   query?: string;
@@ -63,5 +64,13 @@ export async function deleteProductById(id: string) {
 
   return await prisma.product.delete({
     where: { id },
+  });
+}
+
+export async function createProductInDb(data: CreateProductInput) {
+  const parsedProduct = insertProductSchema.parse(data);
+
+  return await prisma.product.create({
+    data: parsedProduct,
   });
 }

@@ -3,6 +3,7 @@ import { Product } from "@/components/shared/types";
 import { prisma } from "@/db/prisma";
 import { LATEST_PRODUCTS_LIMIT, PAGE_SIZE } from "../constants";
 import {
+  createProductInDb,
   deleteProductById,
   getAllProductsData,
   GetAllProductsParams,
@@ -10,6 +11,7 @@ import {
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
+import { CreateProductInput } from "../validators";
 
 export async function getLatestProducts(): Promise<Product[]> {
   const data = await prisma.product.findMany({
@@ -74,8 +76,40 @@ export async function deleteProduct(id: string) {
     };
   } catch (error) {
     if (isRedirectError(error)) throw error;
-    throw new Error(
-      error instanceof Error ? error.message : "Failed to delete products",
-    );
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to delete product",
+    };
+  }
+}
+
+export async function createProduct(data: CreateProductInput) {
+  try {
+    const session = await auth();
+
+    if (!session?.user) {
+      return { success: false, message: "User is not authorized" };
+    }
+
+    if (session.user.role !== "admin") {
+      return { success: false, message: "Admin access is required" };
+    }
+
+    await createProductInDb(data);
+
+    revalidatePath("/admin/products");
+
+    return {
+      success: true,
+      message: "Product created successfully",
+    };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message:
+        error instanceof Error ? error.message : "Failed to create product",
+    };
   }
 }
