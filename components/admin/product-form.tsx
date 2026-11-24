@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { Product } from "../shared/types";
 import { useToast } from "../shared/header/hooks/use-toast";
-import { Resolver, useForm } from "react-hook-form";
+import { Resolver, useForm, useWatch } from "react-hook-form";
 import {
+  CreateProductInput,
   insertProductSchema,
   UpdateProductInput,
   updateProductSchema,
@@ -23,6 +24,11 @@ import { Input } from "../ui/input";
 import { mapProductToFormValues } from "./product-form-helper";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
+import { useTransition } from "react";
+import { createProduct, updateProduct } from "@/lib/actions/product.actions";
+import { UploadButton } from "@/lib/uploadthing";
+import { Card, CardContent } from "../ui/card";
+import Image from "next/image";
 
 interface ProductFormProps {
   type: "Create" | "Update";
@@ -33,6 +39,7 @@ interface ProductFormProps {
 const ProductForm = ({ type, product, productId }: ProductFormProps) => {
   const router = useRouter();
   const { toast } = useToast();
+  const [isPending, startTransition] = useTransition();
 
   const isUpdate = type === "Update";
   const resolver = isUpdate
@@ -47,9 +54,43 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
     ),
   });
 
+  const onSubmit = (values: UpdateProductInput) => {
+    startTransition(async () => {
+      const res = isUpdate
+        ? await updateProduct({
+            ...values,
+            id: productId ?? values.id ?? "",
+          })
+        : await createProduct(values as CreateProductInput);
+
+      if (!res.success) {
+        toast({
+          variant: "destructive",
+          description: res.message,
+        });
+        return;
+      }
+
+      toast({
+        description: res.message,
+      });
+
+      router.push("/admin/products");
+    });
+  };
+
+  const images = useWatch({
+    control: form.control,
+    name: "images",
+  });
+
   return (
     <Form {...form}>
-      <form className="space-y-8">
+      <form
+        method="POST"
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="space-y-8"
+      >
         <div className="flex flex-col md:flex-row gap-5">
           {/* Name */}
           <FormField
@@ -156,6 +197,46 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
         </div>
         <div className="upload-field flex flex-col md:flex-row gap-5">
           {/* Images */}
+          <FormField
+            control={form.control}
+            name="images"
+            render={() => (
+              <FormItem className="w-full">
+                <FormLabel>Images</FormLabel>
+                <Card>
+                  <CardContent className="space-y-2 mt-2 min-h-48">
+                    <div className="flex-start space-x-2">
+                      {images.map((image: string) => (
+                        <Image
+                          key={image}
+                          src={image}
+                          alt="product image"
+                          className="w-20 h-20 object-cover object-center rounded-sm"
+                          width={100}
+                          height={100}
+                        />
+                      ))}
+                      <FormControl>
+                        <UploadButton
+                          endpoint="imageUploader"
+                          onClientUploadComplete={(res: { url: string }[]) => {
+                            form.setValue("images", [...images, res[0].url]);
+                          }}
+                          onUploadError={(error: Error) => {
+                            toast({
+                              variant: "destructive",
+                              description: `ERROR! ${error.message}`,
+                            });
+                          }}
+                        />
+                      </FormControl>
+                    </div>
+                  </CardContent>
+                </Card>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
         </div>
         <div className="upload-field">{/* isFeatured */}</div>
         <div>
@@ -184,7 +265,7 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
             disabled={form.formState.isSubmitting}
             className="bg-black hover:bg-blue-950 text-white button col-span-2 w-full"
           >
-            {form.formState.isSubmitting ? "Submit" : `${type} Product`}
+            {isPending ? "Submit" : `${type} Product`}
           </Button>
         </div>
       </form>
