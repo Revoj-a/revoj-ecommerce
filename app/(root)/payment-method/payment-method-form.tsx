@@ -77,7 +77,7 @@ const PaymentMethodForm = ({ preferredPaymentMethod }: PaymentMethodProps) => {
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
-                      defaultValue={field.value}
+                      value={field.value}
                       className="flex flex-col space-y-2"
                     >
                       {PAYMENT_METHODS.map((paymentMethod) => (
