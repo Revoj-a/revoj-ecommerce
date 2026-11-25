@@ -77,7 +77,7 @@ const PaymentMethodForm = ({ preferredPaymentMethod }: PaymentMethodProps) => {
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
-                      defaultValue={field.value}
+                      value={field.value}
                       className="flex flex-col space-y-2"
                     >
                       {PAYMENT_METHODS.map((paymentMethod) => (
@@ -102,7 +102,11 @@ const PaymentMethodForm = ({ preferredPaymentMethod }: PaymentMethodProps) => {
           </div>
 
           <div className="flex gap-2">
-            <Button type="submit" className="w-full" disabled={isPending}>
+            <Button
+              type="submit"
+              className="w-full bg-black hover:bg-blue-950 text-white"
+              disabled={isPending}
+            >
               {isPending ? (
                 <Loader className="w-4 h-4 animate-spin mr-2" />
               ) : (

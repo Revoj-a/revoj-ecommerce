@@ -69,6 +69,7 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
       <Button
         type="button"
         variant="outline"
+        className="bg-black hover:bg-blue-950 text-white"
         size="icon"
         disabled={isPending}
         onClick={handleRemoveFromCart}
@@ -83,6 +84,7 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
       <Button
         type="button"
         variant="outline"
+        className="bg-black hover:bg-blue-950 text-white"
         size="icon"
         disabled={isPending}
         onClick={handleAddToCart}
@@ -96,7 +98,7 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
     </div>
   ) : (
     <Button
-      className="w-full"
+      className="w-full bg-black hover:bg-blue-950 text-white"
       type="button"
       disabled={isPending}
       onClick={handleAddToCart}

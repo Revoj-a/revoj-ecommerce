@@ -107,7 +107,7 @@ const ProfileForm = () => {
         <Button
           type="submit"
           size="lg"
-          className="button col-span-2 w-full"
+          className="button col-span-2 w-full bg-black hover:bg-blue-950 text-white"
           disabled={form.formState.isSubmitting}
         >
           {form.formState.isSubmitting ? "Submitting..." : "Update Profile"}

@@ -141,7 +141,11 @@ const ShippingAddressForm = ({ address }: ShippingAddressProps) => {
           />
 
           <div className="flex gap-2">
-            <Button type="submit" className="w-full" disabled={isPending}>
+            <Button
+              type="submit"
+              className="w-full bg-black hover:bg-blue-950 text-white"
+              disabled={isPending}
+            >
               {isPending ? (
                 <Loader className="w-4 h-4 animate-spin mr-2" />
               ) : (

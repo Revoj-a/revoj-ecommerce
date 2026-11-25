@@ -39,7 +39,7 @@ const Menu = () => {
                 <span className="text-sm font-medium">Theme</span>
                 <ModeToggle />
               </div>
-              <Button asChild variant="ghost" className="w-fit justify-start">
+              <Button asChild variant="ghost" className="w-fit">
                 <Link href="/cart">
                   <ShoppingCart className=" mr-2 size-4" /> Cart
                 </Link>

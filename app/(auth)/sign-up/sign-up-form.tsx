@@ -64,7 +64,7 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
           <Button
             type="submit"
             disabled={isPending}
-            className="w-full"
+            className="w-full bg-black hover:bg-blue-950 text-white"
             variant="default"
           >
             {isPending ? "Submitting..." : "Sign Up"}

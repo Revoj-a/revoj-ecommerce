@@ -56,7 +56,10 @@ const PlaceOrderPage = async () => {
                 {userAddress.postalCode}, {userAddress.country}
               </p>
               <div className="mt-3">
-                <Button asChild>
+                <Button
+                  asChild
+                  className="bg-black hover:bg-blue-950 text-white"
+                >
                   <Link href="/shipping-address">Edit</Link>
                 </Button>
               </div>
@@ -69,7 +72,10 @@ const PlaceOrderPage = async () => {
             <CardContent className="space-y-2">
               <p>{user.paymentMethod}</p>
               <div className="mt-3">
-                <Button asChild>
+                <Button
+                  asChild
+                  className="bg-black hover:bg-blue-950 text-white"
+                >
                   <Link href="/payment-method">Edit</Link>
                 </Button>
               </div>

@@ -40,7 +40,7 @@ const OrderStatusActionButton = ({
       type="button"
       disabled={isPending}
       onClick={handleClick}
-      className="w-full"
+      className="w-full bg-black hover:bg-blue-950 text-white"
     >
       {isPending ? pendingLabel : label}
     </Button>
