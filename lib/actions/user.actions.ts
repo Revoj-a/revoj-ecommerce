@@ -14,11 +14,14 @@ import { prisma } from "@/db/prisma";
 import { Prisma } from "@prisma/client";
 import z from "zod";
 import {
+  findAllUsers,
+  GetAllUsersParams,
   updateUserAddressInDb,
   updateUserInDb,
   updateUserPaymentMethodInDb,
 } from "../services/user-service";
 import { revalidatePath } from "next/cache";
+import { PAGE_SIZE } from "../constants";
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -196,4 +199,11 @@ export async function updateProfile(user: { name: string; email: string }) {
       message: error instanceof Error ? error.message : "Update user failed",
     };
   }
+}
+
+export async function getAllUsers({
+  limit = PAGE_SIZE,
+  page,
+}: GetAllUsersParams) {
+  return findAllUsers({ limit, page });
 }

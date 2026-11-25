@@ -1,5 +1,6 @@
 import { prisma } from "@/db/prisma";
 import { ShippingAddress } from "../validators";
+import { PAGE_SIZE } from "../constants";
 
 export async function updateUserAddressInDb(
   userId: string,
@@ -38,4 +39,28 @@ export async function updateUserInDb(userId: string, name: string) {
   });
 
   return updatedUser;
+}
+
+export interface GetAllUsersParams {
+  limit?: number;
+  page: number;
+}
+
+export async function findAllUsers({
+  limit = PAGE_SIZE,
+  page,
+}: GetAllUsersParams) {
+  const [data, dataCount] = await Promise.all([
+    prisma.user.findMany({
+      orderBy: { createdAt: "desc" },
+      take: limit,
+      skip: (page - 1) * limit,
+    }),
+    prisma.user.count(),
+  ]);
+
+  return {
+    data,
+    totalPages: Math.ceil(dataCount / limit),
+  };
 }
