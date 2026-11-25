@@ -13,6 +13,7 @@ import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { CreateProductInput, UpdateProductInput } from "../validators";
+import { convertToPlainObject } from "../utils";
 
 export async function getLatestProducts(): Promise<Product[]> {
   const data = await prisma.product.findMany({
@@ -32,6 +33,14 @@ export async function getProductBySlug(slug: string) {
   return await prisma.product.findFirst({
     where: { slug: slug },
   });
+}
+
+export async function getProductById(productId: string) {
+  const data = await prisma.product.findFirst({
+    where: { id: productId },
+  });
+
+  return convertToPlainObject(data);
 }
 
 export async function getAllProducts({
