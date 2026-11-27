@@ -64,3 +64,7 @@ export async function findAllUsers({
     totalPages: Math.ceil(dataCount / limit),
   };
 }
+
+export async function removeUserById(id: string) {
+  return prisma.user.delete({ where: { id } });
+}

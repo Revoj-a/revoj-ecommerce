@@ -16,6 +16,7 @@ import z from "zod";
 import {
   findAllUsers,
   GetAllUsersParams,
+  removeUserById,
   updateUserAddressInDb,
   updateUserInDb,
   updateUserPaymentMethodInDb,
@@ -206,4 +207,21 @@ export async function getAllUsers({
   page,
 }: GetAllUsersParams) {
   return findAllUsers({ limit, page });
+}
+
+// Delete a user
+export async function deleteUser(id: string) {
+  try {
+    await removeUserById(id);
+
+    revalidatePath("/admin/users");
+
+    return { success: true, message: "User deleted successfully" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Delete user failed",
+    };
+  }
 }

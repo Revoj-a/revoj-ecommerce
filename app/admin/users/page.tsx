@@ -9,9 +9,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getAllUsers } from "@/lib/actions/user.actions";
+import { getAllUsers, deleteUser } from "@/lib/actions/user.actions";
 import { formatId } from "@/lib/utils";
 import Link from "next/link";
+import DeleteDialog from "@/components/shared/delete-dialog";
 
 export const metadata = {
   title: "Admin Users",
@@ -25,7 +26,6 @@ const AdminUserPage = async (props: {
   const { page = "1" } = await props.searchParams;
 
   const users = await getAllUsers({ page: Number(page) });
-  console.log(users);
 
   return (
     <div className="space-y-2">
@@ -66,10 +66,7 @@ const AdminUserPage = async (props: {
                   >
                     <Link href={`admin/users/${user.id}`}>Edit</Link>
                   </Button>
-                  {/* <DeleteDialog
-                    id={order.id}
-                    action={deleteOrder}
-                  ></DeleteDialog> */}
+                  <DeleteDialog id={user.id} action={deleteUser} />
                 </TableCell>
               </TableRow>
             ))}
