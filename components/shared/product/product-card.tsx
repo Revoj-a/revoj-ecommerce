@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import ProductPrice from "./product-price";
 import { Product } from "../types";
+import { ROUTES } from "@/lib/routes";
 
 interface Props {
   product: Product;
@@ -13,7 +14,7 @@ const ProductCard = ({ product }: Props) => {
     <Card className="w-full max-w-sm mx-auto overflow-hidden">
       <CardHeader className="p-4">
         <Link
-          href={`/product/${product.slug}`}
+          href={ROUTES.product.details(product.slug)}
           className="w-full h-52 flex items-center justify-center bg-secondary/20 relative rounded-md"
         >
           <Image
@@ -27,7 +28,7 @@ const ProductCard = ({ product }: Props) => {
       </CardHeader>
       <CardContent className="p-4 grid gap-4">
         <div className="text-xs text-muted-foreground">{product.brand}</div>
-        <Link href={`/product/${product.slug}`}>
+        <Link href={ROUTES.product.details(product.slug)}>
           <h2 className="text-sm font-medium line-clamp-2 hover:underline">
             {product.name}
           </h2>

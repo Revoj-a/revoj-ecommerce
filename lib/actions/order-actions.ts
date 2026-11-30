@@ -18,6 +18,7 @@ import { prisma } from "@/db/prisma";
 import { convertToPlainObject } from "../utils";
 import { revalidatePath } from "next/cache";
 import { PAGE_SIZE } from "../constants";
+import { ROUTES } from "../routes";
 
 // Create order and order items
 export async function createOrder() {
@@ -36,7 +37,7 @@ export async function createOrder() {
       return {
         success: false,
         message: "Your account is empty",
-        redirectTo: "/cart",
+        redirectTo: ROUTES.cart,
       };
     }
 
@@ -44,7 +45,7 @@ export async function createOrder() {
       return {
         success: false,
         message: "No shipping address",
-        redirectTo: "/shipping-address",
+        redirectTo: ROUTES.shippingAddress,
       };
     }
 
@@ -52,7 +53,7 @@ export async function createOrder() {
       return {
         success: false,
         message: "No payment method",
-        redirectTo: "/payment-method",
+        redirectTo: ROUTES.paymentMethod,
       };
     }
 
@@ -66,7 +67,7 @@ export async function createOrder() {
     return {
       success: true,
       message: "Order created successfully",
-      redirectTo: `/order/${orderId}`,
+      redirectTo: ROUTES.order.details(orderId),
     };
   } catch (error) {
     if (isRedirectError(error)) throw error;
@@ -120,7 +121,7 @@ export async function approvePaypalOrder(
   try {
     await approvePayPalOrderInDb(orderId, data.orderID);
 
-    revalidatePath(`/order/${orderId}`);
+    revalidatePath(ROUTES.order.details(orderId));
 
     return { success: true, message: "Your order has been paid" };
   } catch (error) {
@@ -185,7 +186,7 @@ export async function deleteOrder(id: string) {
   try {
     await prisma.order.delete({ where: { id } });
 
-    revalidatePath("/admin/orders");
+    revalidatePath(ROUTES.admin.orders);
 
     return { success: true, message: "Orders deleted successfully" };
   } catch (error) {
@@ -212,7 +213,7 @@ export async function updateOrderToPaidCOD(orderId: string) {
 
     await markOrderAsPaidInDb({ orderId });
 
-    revalidatePath(`/order/${orderId}`);
+    revalidatePath(ROUTES.order.details(orderId));
 
     return { success: true, message: "Order marked as paid" };
   } catch (error) {
@@ -239,7 +240,7 @@ export async function deliverOrder(orderId: string) {
 
     await markOrderAsDeliveredInDb(orderId);
 
-    revalidatePath(`/order/${orderId}`);
+    revalidatePath(ROUTES.order.details(orderId));
 
     return { success: true, message: "Order has been marked as delivered" };
   } catch (error) {

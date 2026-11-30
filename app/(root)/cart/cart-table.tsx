@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils";
 import CartItemRow from "@/components/shared/cart/cart-item-row";
+import { ROUTES } from "@/lib/routes";
 
 interface CartTableProps {
   cart?: Cart;
@@ -29,7 +30,7 @@ const CartTable = ({ cart }: CartTableProps) => {
     return (
       <div className="py-4">
         Cart is empty.{" "}
-        <Link href="/" className="text-primary underline">
+        <Link href={ROUTES.home} className="text-primary underline">
           Go Shopping
         </Link>
       </div>
@@ -68,7 +69,7 @@ const CartTable = ({ cart }: CartTableProps) => {
               className="w-full bg-black hover:bg-blue-950 text-white"
               disabled={isPending}
               onClick={() =>
-                startTransition(() => router.push("/shipping-address"))
+                startTransition(() => router.push(ROUTES.shippingAddress))
               }
             >
               {isPending ? (

@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select";
 import { updateUser } from "@/lib/actions/user.actions";
 import { USER_ROLES } from "@/lib/constants";
+import { ROUTES } from "@/lib/routes";
 import { capitalizeFirst } from "@/lib/utils";
 import { UpdateUserFormValues, updateUserSchema } from "@/lib/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -63,7 +64,7 @@ const UpdateUserForm = ({ user }: UpdateUserFormProps) => {
 
       form.reset(values);
 
-      router.push("/admin/users");
+      router.push(ROUTES.admin.users);
     } catch (error) {
       toast({
         variant: "destructive",

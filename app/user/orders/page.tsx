@@ -10,6 +10,7 @@ import { getMyOrders } from "@/lib/actions/order-actions";
 import { formatCurrency, formatDateTime, formatId } from "@/lib/utils";
 import Link from "next/link";
 import Pagination from "@/components/shared/pagination";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata = {
   title: "My Orders",
@@ -58,7 +59,7 @@ const OrdersPage = async (props: {
                     : "Not Delivered"}
                 </TableCell>
                 <TableCell>
-                  <Link href={`/order/${order.id}`}>
+                  <Link href={ROUTES.order.details(order.id)}>
                     <span className="px-2">Details</span>
                   </Link>
                 </TableCell>

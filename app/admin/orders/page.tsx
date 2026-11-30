@@ -13,6 +13,7 @@ import { deleteOrder, getAllOrders } from "@/lib/actions/order-actions";
 import { formatCurrency, formatDateTime, formatId } from "@/lib/utils";
 import Link from "next/link";
 import DeleteDialog from "@/components/shared/delete-dialog";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata = {
   title: "Admin Orders",
@@ -71,7 +72,7 @@ const AdminOrdersPage = async (props: {
                     size="sm"
                     className="bg-black hover:bg-blue-950 text-white"
                   >
-                    <Link href={`/order/${order.id}`}>Details</Link>
+                    <Link href={ROUTES.order.details(order.id)}>Details</Link>
                   </Button>
                   <DeleteDialog
                     id={order.id}

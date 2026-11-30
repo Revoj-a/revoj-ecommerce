@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/table";
 import Pagination from "@/components/shared/pagination";
 import DeleteDialog from "@/components/shared/delete-dialog";
+import { ROUTES } from "@/lib/routes";
 
 const AdminProductsPage = async (props: {
   searchParams: Promise<{ page: string; query: string; category: string }>;
@@ -37,7 +38,7 @@ const AdminProductsPage = async (props: {
           variant="default"
           className="bg-black hover:bg-blue-950 text-white"
         >
-          <Link href="/admin/products/create">Create Product</Link>
+          <Link href={ROUTES.admin.productCreate}>Create Product</Link>
         </Button>
       </div>
       <Table>
@@ -69,7 +70,9 @@ const AdminProductsPage = async (props: {
                   size="sm"
                   className="bg-black hover:bg-blue-950 text-white"
                 >
-                  <Link href={`/admin/products/${product.id}`}>Edit</Link>
+                  <Link href={ROUTES.admin.productUpdate(product.id)}>
+                    Edit
+                  </Link>
                 </Button>
                 <DeleteDialog id={product.id} action={deleteProduct} />
               </TableCell>

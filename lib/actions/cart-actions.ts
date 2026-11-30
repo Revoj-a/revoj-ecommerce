@@ -9,6 +9,7 @@ import {
   insertItemToCart,
   removeItemFromServiceCart,
 } from "../services/cart-service";
+import { ROUTES } from "../routes";
 
 export async function addItemToCart(data: CartItem) {
   try {
@@ -21,7 +22,7 @@ export async function addItemToCart(data: CartItem) {
 
     const result = await insertItemToCart(userId, sessionCartId, data);
 
-    revalidatePath(`/product/${result.productSlug}`);
+    revalidatePath(ROUTES.product.details(result.productSlug));
 
     return {
       success: true,
@@ -65,7 +66,7 @@ export async function removeItemFromCart(productId: string) {
       productId,
     );
 
-    revalidatePath(`/product/${result.productSlug}`);
+    revalidatePath(ROUTES.product.details(result.productSlug));
 
     return {
       success: true,

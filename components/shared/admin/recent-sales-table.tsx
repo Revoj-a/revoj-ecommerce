@@ -6,6 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ROUTES } from "@/lib/routes";
 import { formatCurrency, formatDateTime } from "@/lib/utils";
 import { Prisma } from "@prisma/client";
 import Link from "next/link";
@@ -39,7 +40,7 @@ const RecentSalesTable = ({ orders }: RecentSalesTableProps) => {
             <TableCell>{formatDateTime(order.createdAt).dateOnly}</TableCell>
             <TableCell>{formatCurrency(Number(order.totalPrice))}</TableCell>
             <TableCell>
-              <Link href={`/order/${order.id}`}>
+              <Link href={ROUTES.order.details(order.id)}>
                 <span className="px-2">Details</span>
               </Link>
             </TableCell>

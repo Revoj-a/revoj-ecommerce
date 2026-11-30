@@ -18,6 +18,7 @@ import {
 import Image from "next/image";
 import { formatCurrency } from "@/lib/utils";
 import PlaceOrderForm from "./place-order-form";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata = {
   title: "Place Order",
@@ -26,7 +27,7 @@ export const metadata = {
 const PlaceOrderPage = async () => {
   const cart = await getMyCart();
 
-  if (!cart || cart.items.length === 0) redirect("/cart");
+  if (!cart || cart.items.length === 0) redirect(ROUTES.cart);
 
   const session = await auth();
   const userId = session?.user?.id;
@@ -34,8 +35,8 @@ const PlaceOrderPage = async () => {
   if (!userId) throw new Error("User not found");
 
   const user = await getUserById(userId);
-  if (!user.address) redirect("/shipping-address");
-  if (!user.paymentMethod) redirect("/payment-method");
+  if (!user.address) redirect(ROUTES.shippingAddress);
+  if (!user.paymentMethod) redirect(ROUTES.paymentMethod);
 
   const userAddress = user.address as ShippingAddress;
 
@@ -60,7 +61,7 @@ const PlaceOrderPage = async () => {
                   asChild
                   className="bg-black hover:bg-blue-950 text-white"
                 >
-                  <Link href="/shipping-address">Edit</Link>
+                  <Link href={ROUTES.shippingAddress}>Edit</Link>
                 </Button>
               </div>
             </CardContent>
@@ -76,7 +77,7 @@ const PlaceOrderPage = async () => {
                   asChild
                   className="bg-black hover:bg-blue-950 text-white"
                 >
-                  <Link href="/payment-method">Edit</Link>
+                  <Link href={ROUTES.paymentMethod}>Edit</Link>
                 </Button>
               </div>
             </CardContent>
@@ -99,7 +100,7 @@ const PlaceOrderPage = async () => {
                     <TableRow key={item.slug}>
                       <TableCell>
                         <Link
-                          href={`/product/${item.slug}`}
+                          href={ROUTES.product.details(item.slug)}
                           className="flex items-center"
                         >
                           <Image

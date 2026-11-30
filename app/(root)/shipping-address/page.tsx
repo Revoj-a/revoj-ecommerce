@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { ShippingAddress } from "@/lib/validators";
 import ShippingAddressForm from "./shipping-address-form";
 import CheckoutSteps from "@/components/shared/checkout-steps";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata = {
   title: "Shipping Address",
@@ -13,7 +14,7 @@ export const metadata = {
 const ShippingAddressPage = async () => {
   const cart = await getMyCart();
 
-  if (!cart || cart.items.length === 0) redirect("/cart");
+  if (!cart || cart.items.length === 0) redirect(ROUTES.cart);
 
   const session = await auth();
 

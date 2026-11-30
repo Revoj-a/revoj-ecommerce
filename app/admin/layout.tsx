@@ -4,6 +4,7 @@ import Link from "next/link";
 import Menu from "@/components/shared/header/menu";
 import MainNav from "./main-nav";
 import { Input } from "@/components/ui/input";
+import { ROUTES } from "@/lib/routes";
 
 export default function AdminLayout({
   children,
@@ -15,7 +16,7 @@ export default function AdminLayout({
       <div className="flex flex-col">
         <div className="border-b container mx-auto">
           <div className="flex items-center h-16 px-4">
-            <Link href="/" className="w-22">
+            <Link href={ROUTES.home} className="w-22">
               <Image
                 src="/images/logo.svg"
                 height={48}

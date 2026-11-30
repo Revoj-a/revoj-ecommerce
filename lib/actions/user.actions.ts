@@ -26,6 +26,7 @@ import {
 } from "../services/user-service";
 import { revalidatePath } from "next/cache";
 import { PAGE_SIZE } from "../constants";
+import { ROUTES } from "../routes";
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -143,7 +144,7 @@ export async function updateUserAddress(data: ShippingAddress) {
 
     await updateUserAddressInDb(userId, address);
 
-    revalidatePath("/shipping-address");
+    revalidatePath(ROUTES.shippingAddress);
 
     return { success: true, message: "User updated successfully" };
   } catch (error) {
@@ -171,7 +172,7 @@ export async function updateUserPaymentMethod(
 
     await updateUserPaymentMethodInDb(userId, paymentMethod.type);
 
-    revalidatePath("/payment-method");
+    revalidatePath(ROUTES.paymentMethod);
 
     return { success: true, message: "User updated successfully" };
   } catch (error) {
@@ -217,7 +218,7 @@ export async function deleteUser(id: string) {
   try {
     await removeUserById(id);
 
-    revalidatePath("/admin/users");
+    revalidatePath(ROUTES.admin.users);
 
     return { success: true, message: "User deleted successfully" };
   } catch (error) {
@@ -240,7 +241,7 @@ export async function updateUser(user: UpdateUserFormValues) {
       role: parsed.role,
     });
 
-    revalidatePath("/admin/users");
+    revalidatePath(ROUTES.admin.users);
 
     return { success: true, message: "User updated successfully" };
   } catch (error) {

@@ -4,23 +4,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import React from "react";
+import { ROUTES } from "@/lib/routes";
 
 const links = [
   {
     title: "Overview",
-    href: "/admin/overview",
+    href: ROUTES.admin.overview,
   },
   {
     title: "Products",
-    href: "/admin/products",
+    href: ROUTES.admin.products,
   },
   {
     title: "Orders",
-    href: "/admin/orders",
+    href: ROUTES.admin.orders,
   },
   {
     title: "Users",
-    href: "/admin/users",
+    href: ROUTES.admin.users,
   },
 ];
 
