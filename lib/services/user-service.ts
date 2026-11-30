@@ -1,5 +1,5 @@
 import { prisma } from "@/db/prisma";
-import { ShippingAddress } from "../validators";
+import { ShippingAddress, UpdateUserInput } from "../validators";
 import { PAGE_SIZE } from "../constants";
 
 export async function updateUserAddressInDb(
@@ -67,4 +67,14 @@ export async function findAllUsers({
 
 export async function removeUserById(id: string) {
   return prisma.user.delete({ where: { id } });
+}
+
+export async function updateUserRecord({ id, name, role }: UpdateUserInput) {
+  return prisma.user.update({
+    where: { id },
+    data: {
+      name,
+      role,
+    },
+  });
 }

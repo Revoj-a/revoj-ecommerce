@@ -6,6 +6,8 @@ import {
   signInFormSchema,
   signUpFormSchema,
   paymentMethodSchema,
+  UpdateUserFormValues,
+  updateUserSchema,
 } from "../validators";
 import { auth, signIn, signOut } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
@@ -20,6 +22,7 @@ import {
   updateUserAddressInDb,
   updateUserInDb,
   updateUserPaymentMethodInDb,
+  updateUserRecord,
 } from "../services/user-service";
 import { revalidatePath } from "next/cache";
 import { PAGE_SIZE } from "../constants";
@@ -222,6 +225,29 @@ export async function deleteUser(id: string) {
     return {
       success: false,
       message: error instanceof Error ? error.message : "Delete user failed",
+    };
+  }
+}
+
+// Update a user
+export async function updateUser(user: UpdateUserFormValues) {
+  try {
+    const parsed = updateUserSchema.parse(user);
+
+    await updateUserRecord({
+      id: parsed.id,
+      name: parsed.name,
+      role: parsed.role,
+    });
+
+    revalidatePath("/admin/users");
+
+    return { success: true, message: "User updated successfully" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "User update failed",
     };
   }
 }

@@ -139,6 +139,11 @@ export const updateUserSchema = updateProfileSchema.extend({
   role: z.string().min(1, "Role is required"),
 });
 
+export type UpdateUserInput = Pick<
+  UpdateUserFormValues,
+  "id" | "name" | "role"
+>;
+
 export type Cart = z.infer<typeof insertCartSchema> & {
   id: string;
 };
@@ -159,3 +164,4 @@ export type Order = z.infer<typeof insertOrderSchema> & {
 export type PaymentResult = z.infer<typeof paymentResultSchema>;
 export type CreateProductInput = z.infer<typeof insertProductSchema>;
 export type UpdateProductInput = z.infer<typeof updateProductSchema>;
+export type UpdateUserFormValues = z.infer<typeof updateUserSchema>;
