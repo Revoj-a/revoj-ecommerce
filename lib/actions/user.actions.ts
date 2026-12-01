@@ -209,8 +209,9 @@ export async function updateProfile(user: { name: string; email: string }) {
 export async function getAllUsers({
   limit = PAGE_SIZE,
   page,
+  query,
 }: GetAllUsersParams) {
-  return findAllUsers({ limit, page });
+  return findAllUsers({ limit, page, query });
 }
 
 // Delete a user
