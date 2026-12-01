@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Loader } from "lucide-react";
-import { updateUserPaymentMethod } from "@/lib/actions/user.actions";
+import { updateUserPaymentMethod } from "@/lib/actions/user-actions";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ROUTES } from "@/lib/routes";
 

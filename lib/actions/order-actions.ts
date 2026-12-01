@@ -3,7 +3,7 @@
 import { auth } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { getMyCart } from "./cart-actions";
-import { getUserById } from "./user.actions";
+import { getUserById } from "./user-actions";
 import {
   approvePayPalOrderInDb,
   createOrderInDb,
