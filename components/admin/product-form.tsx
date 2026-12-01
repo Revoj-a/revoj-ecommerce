@@ -25,7 +25,7 @@ import { mapProductToFormValues } from "./product-form-helper";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
 import { useTransition } from "react";
-import { createProduct, updateProduct } from "@/lib/actions/product.actions";
+import { createProduct, updateProduct } from "@/lib/actions/product-actions";
 import ProductImagesField from "./product-images-field";
 import ProductFeaturedField from "./product-featured-field";
 import { ROUTES } from "@/lib/routes";
