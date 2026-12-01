@@ -3,6 +3,7 @@ import { APP_NAME } from "@/lib/constants";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { ROUTES } from "@/lib/routes";
 
 const NotFoundPage = () => {
   const router = useRouter();
@@ -21,7 +22,7 @@ const NotFoundPage = () => {
         <Button
           variant="outline"
           className="mt-4 ml-2 bg-black hover:bg-blue-950 text-white"
-          onClick={() => router.push("/")}
+          onClick={() => router.push(ROUTES.home)}
         >
           Back to Home
         </Button>

@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { UserIcon } from "lucide-react";
+import { ROUTES } from "@/lib/routes";
 
 const UserButton = async () => {
   const session = await auth();
@@ -21,7 +22,7 @@ const UserButton = async () => {
         asChild
         className="w-fit justify-start bg-black hover:bg-blue-950 text-white"
       >
-        <Link href="/sign-in">
+        <Link href={ROUTES.signIn}>
           <UserIcon className="mr-2 size-4" /> Sign In
         </Link>
       </Button>
@@ -49,18 +50,18 @@ const UserButton = async () => {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuItem>
-              <Link href="/user/profile" className="w-full">
+              <Link href={ROUTES.user.profile} className="w-full">
                 User Profile
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <Link href="/user/orders" className="w-full">
+              <Link href={ROUTES.user.orders} className="w-full">
                 Order History
               </Link>
             </DropdownMenuItem>
             {session?.user?.role === "admin" && (
               <DropdownMenuItem>
-                <Link href="/admin/overview" className="w-full">
+                <Link href={ROUTES.admin.overview} className="w-full">
                   Admin
                 </Link>
               </DropdownMenuItem>

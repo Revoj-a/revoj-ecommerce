@@ -9,6 +9,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Loader, Minus, Plus } from "lucide-react";
+import { ROUTES } from "@/lib/routes";
 
 interface CartItemRowProps {
   item: CartItem;
@@ -37,7 +38,10 @@ const CartItemRow = ({ item }: CartItemRowProps) => {
   return (
     <TableRow key={item.slug}>
       <TableCell>
-        <Link href={`/product/${item.slug}`} className="flex items-center">
+        <Link
+          href={ROUTES.product.details(item.slug)}
+          className="flex items-center"
+        >
           <Image src={item.image} alt={item.name} width={50} height={50} />
           <span className="px-2">{item.name}</span>
         </Link>

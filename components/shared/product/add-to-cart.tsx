@@ -8,6 +8,7 @@ import { useToast } from "@/components/shared/header/hooks/use-toast";
 import { ToastAction } from "@/components/ui/toast";
 import { addItemToCart, removeItemFromCart } from "@/lib/actions/cart-actions";
 import { useTransition } from "react";
+import { ROUTES } from "@/lib/routes";
 
 interface CartItemProps {
   cart?: Cart;
@@ -42,7 +43,7 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
                 variant="ghost"
                 size="sm"
                 className="text-white bg-black hover:bg-gray-800 hover:text-white"
-                onClick={() => router.push("/cart")}
+                onClick={() => router.push(ROUTES.cart)}
               >
                 Go To Cart
               </Button>

@@ -13,15 +13,16 @@ import { deleteOrder, getAllOrders } from "@/lib/actions/order-actions";
 import { formatCurrency, formatDateTime, formatId } from "@/lib/utils";
 import Link from "next/link";
 import DeleteDialog from "@/components/shared/delete-dialog";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata = {
   title: "Admin Orders",
 };
 
 const AdminOrdersPage = async (props: {
-  searchParams: Promise<{ page: string }>;
+  searchParams: Promise<{ page: string; query: string }>;
 }) => {
-  const { page = "1" } = await props.searchParams;
+  const { page = "1", query: searchText } = await props.searchParams;
 
   const session = await auth();
 
@@ -30,17 +31,34 @@ const AdminOrdersPage = async (props: {
 
   const orders = await getAllOrders({
     page: Number(page),
+    query: searchText,
   });
 
   return (
     <div className="space-y-2">
-      <h2 className="h2-bold">Orders</h2>
+      <div className="flex items-center gap-3">
+        <h1 className="h2-bold">Orders</h1>
+        {searchText && (
+          <div>
+            Filtered by <i>&quot;{searchText}&quot;</i>{" "}
+            <Link href={ROUTES.admin.orders}>
+              <Button
+                size="sm"
+                className="bg-black hover:bg-blue-950 text-white"
+              >
+                Remove Filter
+              </Button>
+            </Link>
+          </div>
+        )}
+      </div>
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>ID</TableHead>
               <TableHead>DATE</TableHead>
+              <TableHead>BUYER</TableHead>
               <TableHead>TOTAL</TableHead>
               <TableHead>PAID</TableHead>
               <TableHead>DELIVERED</TableHead>
@@ -54,6 +72,7 @@ const AdminOrdersPage = async (props: {
                 <TableCell>
                   {formatDateTime(order.createdAt).dateTime}
                 </TableCell>
+                <TableCell>{order.user.name}</TableCell>
                 <TableCell>{formatCurrency(order.totalPrice)}</TableCell>
                 <TableCell>
                   {order.isPaid && order.paidAt
@@ -71,7 +90,7 @@ const AdminOrdersPage = async (props: {
                     size="sm"
                     className="bg-black hover:bg-blue-950 text-white"
                   >
-                    <Link href={`/order/${order.id}`}>Details</Link>
+                    <Link href={ROUTES.order.details(order.id)}>Details</Link>
                   </Button>
                   <DeleteDialog
                     id={order.id}

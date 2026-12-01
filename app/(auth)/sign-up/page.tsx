@@ -12,6 +12,7 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import SignUpForm from "./sign-up-form";
+import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Sign Up",
@@ -34,7 +35,7 @@ const SignUpPage = async (props: {
     <div className="w-full max-w-md mx-auto">
       <Card>
         <CardHeader>
-          <Link href="/" className="flex-center">
+          <Link href={ROUTES.home} className="flex-center">
             <Image
               src="/images/logo.svg"
               width={100}

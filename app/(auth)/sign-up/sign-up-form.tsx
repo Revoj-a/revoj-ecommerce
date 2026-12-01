@@ -8,6 +8,7 @@ import { useActionState } from "react";
 import { signUpUser } from "@/lib/actions/user.actions";
 import { Button } from "@/components/ui/button";
 import PasswordInputToggle from "@/components/password-input-toggle";
+import { ROUTES } from "@/lib/routes";
 
 interface SignUpFormProps {
   callbackUrl: string;
@@ -77,7 +78,7 @@ const SignUpForm = ({ callbackUrl }: SignUpFormProps) => {
         )}
         <div className="text-sm text-center text-muted-foreground">
           Already have an account?{" "}
-          <Link href="/sign-in" target="_self" className="link">
+          <Link href={ROUTES.signIn} target="_self" className="link">
             Sign In
           </Link>
         </div>

@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/lib/routes";
 import Link from "next/link";
 
 export const metadata = {
@@ -13,7 +14,7 @@ const Unauthorized = () => {
         You do not have permission to access this page
       </p>
       <Button asChild className="bg-black hover:bg-blue-950 text-white">
-        <Link href="/">Return Home</Link>
+        <Link href={ROUTES.home}>Return Home</Link>
       </Button>
     </div>
   );

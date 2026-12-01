@@ -6,6 +6,8 @@ import {
   signInFormSchema,
   signUpFormSchema,
   paymentMethodSchema,
+  UpdateUserFormValues,
+  updateUserSchema,
 } from "../validators";
 import { auth, signIn, signOut } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
@@ -14,11 +16,17 @@ import { prisma } from "@/db/prisma";
 import { Prisma } from "@prisma/client";
 import z from "zod";
 import {
+  findAllUsers,
+  GetAllUsersParams,
+  removeUserById,
   updateUserAddressInDb,
   updateUserInDb,
   updateUserPaymentMethodInDb,
+  updateUserRecord,
 } from "../services/user-service";
 import { revalidatePath } from "next/cache";
+import { PAGE_SIZE } from "../constants";
+import { ROUTES } from "../routes";
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -136,7 +144,7 @@ export async function updateUserAddress(data: ShippingAddress) {
 
     await updateUserAddressInDb(userId, address);
 
-    revalidatePath("/shipping-address");
+    revalidatePath(ROUTES.shippingAddress);
 
     return { success: true, message: "User updated successfully" };
   } catch (error) {
@@ -164,7 +172,7 @@ export async function updateUserPaymentMethod(
 
     await updateUserPaymentMethodInDb(userId, paymentMethod.type);
 
-    revalidatePath("/payment-method");
+    revalidatePath(ROUTES.paymentMethod);
 
     return { success: true, message: "User updated successfully" };
   } catch (error) {
@@ -194,6 +202,54 @@ export async function updateProfile(user: { name: string; email: string }) {
     return {
       success: false,
       message: error instanceof Error ? error.message : "Update user failed",
+    };
+  }
+}
+
+export async function getAllUsers({
+  limit = PAGE_SIZE,
+  page,
+  query,
+}: GetAllUsersParams) {
+  return findAllUsers({ limit, page, query });
+}
+
+// Delete a user
+export async function deleteUser(id: string) {
+  try {
+    await removeUserById(id);
+
+    revalidatePath(ROUTES.admin.users);
+
+    return { success: true, message: "User deleted successfully" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Delete user failed",
+    };
+  }
+}
+
+// Update a user
+export async function updateUser(user: UpdateUserFormValues) {
+  try {
+    const parsed = updateUserSchema.parse(user);
+
+    await updateUserRecord({
+      id: parsed.id,
+      name: parsed.name,
+      role: parsed.role,
+    });
+
+    revalidatePath(ROUTES.admin.users);
+
+    return { success: true, message: "User updated successfully" };
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "User update failed",
     };
   }
 }

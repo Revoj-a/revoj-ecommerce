@@ -28,6 +28,7 @@ import { useTransition } from "react";
 import { createProduct, updateProduct } from "@/lib/actions/product.actions";
 import ProductImagesField from "./product-images-field";
 import ProductFeaturedField from "./product-featured-field";
+import { ROUTES } from "@/lib/routes";
 
 interface ProductFormProps {
   type: "Create" | "Update";
@@ -74,7 +75,7 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
         description: res.message,
       });
 
-      router.push("/admin/products");
+      router.push(ROUTES.admin.products);
     });
   };
 

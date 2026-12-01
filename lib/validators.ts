@@ -133,6 +133,17 @@ export const updateProfileSchema = z.object({
   email: z.string().min(3, "Email must be at least 3 characters"),
 });
 
+// Schema to update users
+export const updateUserSchema = updateProfileSchema.extend({
+  id: z.string().min(1, "ID is required"),
+  role: z.string().min(1, "Role is required"),
+});
+
+export type UpdateUserInput = Pick<
+  UpdateUserFormValues,
+  "id" | "name" | "role"
+>;
+
 export type Cart = z.infer<typeof insertCartSchema> & {
   id: string;
 };
@@ -153,3 +164,4 @@ export type Order = z.infer<typeof insertOrderSchema> & {
 export type PaymentResult = z.infer<typeof paymentResultSchema>;
 export type CreateProductInput = z.infer<typeof insertProductSchema>;
 export type UpdateProductInput = z.infer<typeof updateProductSchema>;
+export type UpdateUserFormValues = z.infer<typeof updateUserSchema>;

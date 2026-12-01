@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/table";
 import Pagination from "@/components/shared/pagination";
 import DeleteDialog from "@/components/shared/delete-dialog";
+import { ROUTES } from "@/lib/routes";
 
 const AdminProductsPage = async (props: {
   searchParams: Promise<{ page: string; query: string; category: string }>;
@@ -31,13 +32,28 @@ const AdminProductsPage = async (props: {
   return (
     <div className="space-y-2">
       <div className="flex-between">
-        <h1 className="h2-bold">Products</h1>
+        <div className="flex items-center gap-3">
+          <h1 className="h2-bold">Products</h1>
+          {searchText && (
+            <div>
+              Filtered by <i>&quot;{searchText}&quot;</i>{" "}
+              <Link href={ROUTES.admin.products}>
+                <Button
+                  size="sm"
+                  className="bg-black hover:bg-blue-950 text-white"
+                >
+                  Remove Filter
+                </Button>
+              </Link>
+            </div>
+          )}
+        </div>
         <Button
           asChild
           variant="default"
           className="bg-black hover:bg-blue-950 text-white"
         >
-          <Link href="/admin/products/create">Create Product</Link>
+          <Link href={ROUTES.admin.productCreate}>Create Product</Link>
         </Button>
       </div>
       <Table>
@@ -69,7 +85,9 @@ const AdminProductsPage = async (props: {
                   size="sm"
                   className="bg-black hover:bg-blue-950 text-white"
                 >
-                  <Link href={`/admin/products/${product.id}`}>Edit</Link>
+                  <Link href={ROUTES.admin.productUpdate(product.id)}>
+                    Edit
+                  </Link>
                 </Button>
                 <DeleteDialog id={product.id} action={deleteProduct} />
               </TableCell>

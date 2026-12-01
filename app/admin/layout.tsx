@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Menu from "@/components/shared/header/menu";
 import MainNav from "./main-nav";
-import { Input } from "@/components/ui/input";
+import AdminSearch from "@/components/admin/admin-search";
+import { ROUTES } from "@/lib/routes";
 
 export default function AdminLayout({
   children,
@@ -15,7 +16,7 @@ export default function AdminLayout({
       <div className="flex flex-col">
         <div className="border-b container mx-auto">
           <div className="flex items-center h-16 px-4">
-            <Link href="/" className="w-22">
+            <Link href={ROUTES.home} className="w-22">
               <Image
                 src="/images/logo.svg"
                 height={48}
@@ -25,13 +26,7 @@ export default function AdminLayout({
             </Link>
             <MainNav className="mx-6" />
             <div className="ml-auto items-center flex space-x-4">
-              <div>
-                <Input
-                  type="search"
-                  placeholder="Search..."
-                  className="md:w-25 lg:w-75"
-                />
-              </div>
+              <AdminSearch />
               <Menu />
             </div>
           </div>

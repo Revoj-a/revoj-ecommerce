@@ -14,6 +14,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { CreateProductInput, UpdateProductInput } from "../validators";
 import { convertToPlainObject } from "../utils";
+import { ROUTES } from "../routes";
 
 export async function getLatestProducts(): Promise<Product[]> {
   const data = await prisma.product.findMany({
@@ -78,7 +79,7 @@ export async function deleteProduct(id: string) {
 
     await deleteProductById(id);
 
-    revalidatePath("/admin/products");
+    revalidatePath(ROUTES.admin.products);
 
     return {
       success: true,
@@ -108,7 +109,7 @@ export async function createProduct(data: CreateProductInput) {
 
     await createProductInDb(data);
 
-    revalidatePath("/admin/products");
+    revalidatePath(ROUTES.admin.products);
 
     return {
       success: true,
@@ -138,7 +139,7 @@ export async function updateProduct(data: UpdateProductInput) {
 
     await updateProductInDb(data);
 
-    revalidatePath("/admin/products");
+    revalidatePath(ROUTES.admin.products);
 
     return {
       success: true,

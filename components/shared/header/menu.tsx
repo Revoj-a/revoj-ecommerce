@@ -11,6 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ROUTES } from "@/lib/routes";
 
 const Menu = () => {
   return (
@@ -18,7 +19,7 @@ const Menu = () => {
       <nav className="hidden md:flex w-full max-w-xs gap-1">
         <ModeToggle />
         <Button asChild variant="ghost">
-          <Link href="/cart">
+          <Link href={ROUTES.cart}>
             <ShoppingCart /> Cart
           </Link>
         </Button>
@@ -40,7 +41,7 @@ const Menu = () => {
                 <ModeToggle />
               </div>
               <Button asChild variant="ghost" className="w-fit">
-                <Link href="/cart">
+                <Link href={ROUTES.cart}>
                   <ShoppingCart className=" mr-2 size-4" /> Cart
                 </Link>
               </Button>
