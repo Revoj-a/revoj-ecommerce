@@ -8,6 +8,7 @@ import {
 } from "../validators";
 import { paypal } from "../paypal";
 import { PAGE_SIZE } from "../constants";
+import { Prisma } from "@prisma/client";
 
 export async function createOrderInDb(
   userId: string,
@@ -169,15 +170,31 @@ export async function getOrdersByUser(
 export async function getAllOrdersData({
   limit = PAGE_SIZE,
   page,
+  query,
 }: {
   limit?: number;
   page: number;
+  query: string;
 }) {
+  const queryFilter: Prisma.OrderWhereInput =
+    query && query !== "all"
+      ? {
+          user: {
+            name: {
+              contains: query,
+              mode: "insensitive",
+            } as Prisma.StringFilter,
+          },
+        }
+      : {};
   const safePage = Math.max(1, page);
   const safeLimit = Math.max(1, limit);
 
   const [data, dataCount] = await Promise.all([
     prisma.order.findMany({
+      where: {
+        ...queryFilter,
+      },
       orderBy: { createdAt: "desc" },
       take: safeLimit,
       skip: (safePage - 1) * safeLimit,

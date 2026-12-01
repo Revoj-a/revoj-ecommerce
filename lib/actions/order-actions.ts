@@ -160,9 +160,11 @@ export async function getMyOrders({
 export async function getAllOrders({
   limit = PAGE_SIZE,
   page,
+  query,
 }: {
   limit?: number;
   page: number;
+  query: string;
 }) {
   try {
     const session = await auth();
@@ -172,7 +174,7 @@ export async function getAllOrders({
     if (session?.user?.role !== "admin")
       throw new Error("Admin access required");
 
-    return await getAllOrdersData({ limit, page });
+    return await getAllOrdersData({ limit, page, query });
   } catch (error) {
     if (isRedirectError(error)) throw error;
     throw new Error(
