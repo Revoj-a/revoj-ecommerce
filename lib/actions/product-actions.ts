@@ -5,6 +5,7 @@ import { LATEST_PRODUCTS_LIMIT, PAGE_SIZE } from "../constants";
 import {
   createProductInDb,
   deleteProductById,
+  findAllCategories,
   getAllProductsData,
   GetAllProductsParams,
   updateProductInDb,
@@ -153,4 +154,9 @@ export async function updateProduct(data: UpdateProductInput) {
         error instanceof Error ? error.message : "Failed to update product",
     };
   }
+}
+
+// Get all categories
+export async function getAllCategories() {
+  return findAllCategories();
 }

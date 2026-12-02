@@ -93,3 +93,10 @@ export async function updateProductInDb(data: UpdateProductInput) {
     data: parsedProduct,
   });
 }
+
+export async function findAllCategories() {
+  return prisma.product.groupBy({
+    by: ["category"],
+    _count: true,
+  });
+}
