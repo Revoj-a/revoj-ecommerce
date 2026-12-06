@@ -7,6 +7,7 @@ import {
   UpdateProductInput,
   updateProductSchema,
 } from "../validators";
+import { convertToPlainObject } from "../utils";
 
 export type GetAllProductsParams = {
   query?: string;
@@ -99,4 +100,14 @@ export async function findAllCategories() {
     by: ["category"],
     _count: true,
   });
+}
+
+export async function findFeaturedProducts() {
+  const data = await prisma.product.findMany({
+    where: { isFeatured: true },
+    orderBy: { createdAt: "desc" },
+    take: 4,
+  });
+
+  return convertToPlainObject(data);
 }

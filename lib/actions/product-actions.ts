@@ -6,6 +6,7 @@ import {
   createProductInDb,
   deleteProductById,
   findAllCategories,
+  findFeaturedProducts,
   getAllProductsData,
   GetAllProductsParams,
   updateProductInDb,
@@ -159,4 +160,9 @@ export async function updateProduct(data: UpdateProductInput) {
 // Get all categories
 export async function getAllCategories() {
   return findAllCategories();
+}
+
+// Get featured products
+export async function getFeaturedProducts() {
+  return findFeaturedProducts();
 }
