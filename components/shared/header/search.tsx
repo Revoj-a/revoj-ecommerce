@@ -17,10 +17,10 @@ const Search = async () => {
     <form action="/search" method="GET">
       <div className="flex w-full max-w-sm items-center space-x-2">
         <Select name="category" defaultValue="all">
-          <SelectTrigger className="w-45">
+          <SelectTrigger className="w-36 shrink-0 capitalize">
             <SelectValue placeholder="All" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent sideOffset={6}>
             <SelectItem value="all">All</SelectItem>
             {categories.map((item) => (
               <SelectItem key={item.category} value={item.category}>
@@ -33,9 +33,9 @@ const Search = async () => {
           name="q"
           type="text"
           placeholder="Search..."
-          className="md:w-25 lg:w-75"
+          className="min-w-0 flex-1 md:w-28 lg:w-64"
         />
-        <Button type="submit" aria-label="Search">
+        <Button type="submit" aria-label="Search" className="shrink-0">
           <SearchIcon />
         </Button>
       </div>
