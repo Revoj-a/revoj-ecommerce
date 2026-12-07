@@ -14,6 +14,9 @@ export type GetAllProductsParams = {
   limit?: number;
   page: number;
   category?: string;
+  price?: string;
+  rating?: string;
+  sort?: string;
 };
 
 export async function getAllProductsData({
@@ -21,13 +24,18 @@ export async function getAllProductsData({
   limit = PAGE_SIZE,
   page,
   category,
+  price,
+  rating,
+  sort,
 }: GetAllProductsParams) {
   const safePage = Math.max(1, page);
   const safeLimit = Math.max(1, limit);
   const trimmedQuery = query?.trim();
+  const hasSearchQuery =
+    Boolean(trimmedQuery) && trimmedQuery!.toLowerCase() !== "all";
 
   const where: Prisma.ProductWhereInput = {
-    ...(trimmedQuery
+    ...(hasSearchQuery
       ? {
           name: {
             contains: trimmedQuery,
