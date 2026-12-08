@@ -3,6 +3,7 @@ import {
   getAllProducts,
   getAllCategories,
 } from "@/lib/actions/product-actions";
+import { PRICE_FILTERS } from "@/lib/constants";
 import {
   buildSearchUrl,
   SearchQueryParams,
@@ -69,6 +70,29 @@ const SearchPage = async (props: {
                 </Link>
               </li>
             ))}
+          </ul>
+        </div>
+        {/* Price Links */}
+        <div className="text-xl mb-2 mt-8">Price</div>
+        <div>
+          <ul className="space-y-1">
+            {PRICE_FILTERS.map((item) => {
+              const isSelected =
+                item.value === "all"
+                  ? price === "all" || price === ""
+                  : price === item.value;
+
+              return (
+                <li key={item.value}>
+                  <Link
+                    className={isSelected ? "font-bold" : undefined}
+                    href={getFilterUrl({ price: item.value })}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

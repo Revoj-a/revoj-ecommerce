@@ -54,3 +54,10 @@ export const productDefaultValues = {
 export const USER_ROLES = process.env.USER_ROLES
   ? process.env.USER_ROLES.split(", ")
   : ["admin", "user"];
+
+export const PRICE_FILTERS = [
+  { label: "Any", value: "all" },
+  { label: "₱1,000 - ₱3,000", value: "1000-3000" },
+  { label: "₱3,001 - ₱6,000", value: "3001-6000" },
+  { label: "₱6,001 & Up", value: "6001" },
+] as const;
