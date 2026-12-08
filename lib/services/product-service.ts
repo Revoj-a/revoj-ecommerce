@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client";
 import { PAGE_SIZE } from "../constants";
 import { prisma } from "@/db/prisma";
 import {
@@ -8,6 +7,7 @@ import {
   updateProductSchema,
 } from "../validators";
 import { convertToPlainObject } from "../utils";
+import { buildProductWhere, buildSortOrder } from "../queries/product-filters";
 
 export type GetAllProductsParams = {
   query?: string;
@@ -30,33 +30,12 @@ export async function getAllProductsData({
 }: GetAllProductsParams) {
   const safePage = Math.max(1, page);
   const safeLimit = Math.max(1, limit);
-  const trimmedQuery = query?.trim();
-  const hasSearchQuery =
-    Boolean(trimmedQuery) && trimmedQuery!.toLowerCase() !== "all";
-
-  const where: Prisma.ProductWhereInput = {
-    ...(hasSearchQuery
-      ? {
-          name: {
-            contains: trimmedQuery,
-            mode: "insensitive",
-          },
-        }
-      : {}),
-    ...(category && category !== "all"
-      ? {
-          category: {
-            equals: category,
-            mode: "insensitive",
-          },
-        }
-      : {}),
-  };
-
+  const where = buildProductWhere({ query, category, price, rating });
+  const orderBy = buildSortOrder(sort);
   const [data, dataCount] = await Promise.all([
     prisma.product.findMany({
       where,
-      orderBy: { createdAt: "desc" },
+      orderBy,
       take: safeLimit,
       skip: (safePage - 1) * safeLimit,
     }),

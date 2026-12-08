@@ -51,14 +51,25 @@ export async function getAllProducts({
   limit = PAGE_SIZE,
   page,
   category,
+  price,
+  rating,
+  sort,
 }: GetAllProductsParams) {
   try {
-    return await getAllProductsData({
+    const result = await getAllProductsData({
       query,
       limit,
       page,
       category,
+      price,
+      rating,
+      sort,
     });
+
+    return {
+      data: convertToPlainObject(result.data),
+      totalPages: result.totalPages,
+    };
   } catch (error) {
     if (isRedirectError(error)) throw error;
     throw new Error(
