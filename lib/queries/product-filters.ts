@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client";
+import { ROUTES } from "../routes";
 
 export type ProductFilterInput = {
   query?: string;
@@ -86,4 +87,36 @@ export function buildSortOrder(
     default:
       return { createdAt: "desc" };
   }
+}
+
+export type SearchQueryParams = {
+  q: string;
+  category: string;
+  price: string;
+  rating: string;
+  sort: string;
+  page: string;
+};
+
+export function buildSearchUrl(
+  current: SearchQueryParams,
+  overrides: Partial<Record<keyof SearchQueryParams, string | number>> = {},
+): string {
+  const stringifiedOverrides = Object.fromEntries(
+    Object.entries(overrides)
+      .filter(([, value]) => value !== undefined)
+      .map(([key, value]) => [key, String(value)]),
+  );
+
+  const isFilterChanged = Object.keys(stringifiedOverrides).some(
+    (key) => key !== "page",
+  );
+
+  const next = {
+    ...current,
+    ...stringifiedOverrides,
+    ...(overrides.page === undefined && isFilterChanged ? { page: "1" } : {}),
+  };
+
+  return `${ROUTES.search ?? "/search"}?${new URLSearchParams(next).toString()}`;
 }

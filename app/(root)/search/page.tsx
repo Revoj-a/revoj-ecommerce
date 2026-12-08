@@ -1,5 +1,9 @@
 import { ProductCard } from "@/components/shared/product";
 import { getAllProducts } from "@/lib/actions/product-actions";
+import {
+  buildSearchUrl,
+  SearchQueryParams,
+} from "@/lib/queries/product-filters";
 
 const SearchPage = async (props: {
   searchParams: Promise<{
@@ -19,6 +23,11 @@ const SearchPage = async (props: {
     sort = "newest",
     page = "1",
   } = await props.searchParams;
+
+  const currentParams = { q, category, price, rating, sort, page };
+  const getFilterUrl = (
+    overrides: Partial<Record<keyof SearchQueryParams, string | number>>,
+  ) => buildSearchUrl(currentParams, overrides);
 
   const products = await getAllProducts({
     query: q,
