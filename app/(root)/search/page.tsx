@@ -1,13 +1,15 @@
 import { ProductCard } from "@/components/shared/product";
+import { Button } from "@/components/ui/button";
 import {
   getAllProducts,
   getAllCategories,
 } from "@/lib/actions/product-actions";
-import { PRICE_FILTERS } from "@/lib/constants";
+import { PRICE_FILTERS, RATING_FILTERS } from "@/lib/constants";
 import {
   buildSearchUrl,
   SearchQueryParams,
 } from "@/lib/queries/product-filters";
+import { ROUTES } from "@/lib/routes";
 import Link from "next/link";
 
 const SearchPage = async (props: {
@@ -95,8 +97,56 @@ const SearchPage = async (props: {
             })}
           </ul>
         </div>
+        {/* Rating Links */}
+        <div className="text-xl mb-2 mt-8">Customer Ratings</div>
+        <div>
+          <ul className="space-y-1">
+            <li>
+              <Link
+                className={
+                  rating === "all" || rating === "" ? "font-bold" : undefined
+                }
+                href={getFilterUrl({ rating: "all" })}
+              >
+                Any
+              </Link>
+            </li>
+            {RATING_FILTERS.map((star) => {
+              const starValue = String(star);
+              const isSelected = rating === starValue;
+
+              return (
+                <li key={star}>
+                  <Link
+                    className={isSelected ? "font-bold" : undefined}
+                    href={getFilterUrl({ rating: starValue })}
+                  >
+                    {star} stars &amp; up
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
       <div className="md:col-span-4 space-y-4">
+        <div className="flex-between flex-col md:flex-row my-4">
+          <div className="flex items-center">
+            {q !== "all" && q !== "" && "Query: " + q}
+            {category !== "all" && category !== "" && "Category: " + category}
+            {price !== "all" && " Price: " + price}
+            {rating !== "all" && " Rating: " + rating + " stars & up"}
+            &nbsp;
+            {(q !== "all" && q !== "") ||
+            (category !== "all" && category !== "") ||
+            rating !== "all" ||
+            price !== "all" ? (
+              <Button variant={"link"} asChild>
+                <Link href={ROUTES.search}>Clear</Link>
+              </Button>
+            ) : null}
+          </div>
+        </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {products.data.length === 0 && <div>No products found</div>}
           {products.data.map((product) => (

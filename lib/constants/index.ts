@@ -61,3 +61,5 @@ export const PRICE_FILTERS = [
   { label: "₱3,001 - ₱6,000", value: "3001-6000" },
   { label: "₱6,001 & Up", value: "6001" },
 ] as const;
+
+export const RATING_FILTERS = [4, 3, 2, 1];
