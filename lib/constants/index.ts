@@ -63,3 +63,5 @@ export const PRICE_FILTERS = [
 ] as const;
 
 export const RATING_FILTERS = [4, 3, 2, 1];
+
+export const SORT_ORDERS = ["newest", "lowest", "highest", "rating"];

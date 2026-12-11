@@ -4,7 +4,7 @@ import {
   getAllProducts,
   getAllCategories,
 } from "@/lib/actions/product-actions";
-import { PRICE_FILTERS, RATING_FILTERS } from "@/lib/constants";
+import { PRICE_FILTERS, RATING_FILTERS, SORT_ORDERS } from "@/lib/constants";
 import {
   buildSearchUrl,
   SearchQueryParams,
@@ -145,6 +145,18 @@ const SearchPage = async (props: {
                 <Link href={ROUTES.search}>Clear</Link>
               </Button>
             ) : null}
+          </div>
+          <div>
+            Sort by{" "}
+            {SORT_ORDERS.map((s) => (
+              <Link
+                key={s}
+                className={`mx-2 ${sort == s && "font-bold"}`}
+                href={getFilterUrl({ sort: s })}
+              >
+                {s}
+              </Link>
+            ))}
           </div>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
