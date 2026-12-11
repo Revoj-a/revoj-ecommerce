@@ -6,6 +6,7 @@ export const ROUTES = {
   shippingAddress: "/shipping-address",
   paymentMethod: "/payment-method",
   placeOrder: "/place-order",
+  search: "/search",
   product: {
     details: (slug: string) => `/product/${slug}`,
   },

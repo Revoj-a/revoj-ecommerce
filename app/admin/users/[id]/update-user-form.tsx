@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { updateUser } from "@/lib/actions/user.actions";
+import { updateUser } from "@/lib/actions/user-actions";
 import { USER_ROLES } from "@/lib/constants";
 import { ROUTES } from "@/lib/routes";
 import { capitalizeFirst } from "@/lib/utils";

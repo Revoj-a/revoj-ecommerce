@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client";
 import { PAGE_SIZE } from "../constants";
 import { prisma } from "@/db/prisma";
 import {
@@ -7,12 +6,17 @@ import {
   UpdateProductInput,
   updateProductSchema,
 } from "../validators";
+import { convertToPlainObject } from "../utils";
+import { buildProductWhere, buildSortOrder } from "../queries/product-filters";
 
 export type GetAllProductsParams = {
   query?: string;
   limit?: number;
   page: number;
   category?: string;
+  price?: string;
+  rating?: string;
+  sort?: string;
 };
 
 export async function getAllProductsData({
@@ -20,34 +24,18 @@ export async function getAllProductsData({
   limit = PAGE_SIZE,
   page,
   category,
+  price,
+  rating,
+  sort,
 }: GetAllProductsParams) {
   const safePage = Math.max(1, page);
   const safeLimit = Math.max(1, limit);
-  const trimmedQuery = query?.trim();
-
-  const where: Prisma.ProductWhereInput = {
-    ...(trimmedQuery
-      ? {
-          name: {
-            contains: trimmedQuery,
-            mode: "insensitive",
-          },
-        }
-      : {}),
-    ...(category && category !== "all"
-      ? {
-          category: {
-            equals: category,
-            mode: "insensitive",
-          },
-        }
-      : {}),
-  };
-
+  const where = buildProductWhere({ query, category, price, rating });
+  const orderBy = buildSortOrder(sort);
   const [data, dataCount] = await Promise.all([
     prisma.product.findMany({
       where,
-      orderBy: { createdAt: "desc" },
+      orderBy,
       take: safeLimit,
       skip: (safePage - 1) * safeLimit,
     }),
@@ -92,4 +80,21 @@ export async function updateProductInDb(data: UpdateProductInput) {
     where: { id: parsedProduct.id },
     data: parsedProduct,
   });
+}
+
+export async function findAllCategories() {
+  return prisma.product.groupBy({
+    by: ["category"],
+    _count: true,
+  });
+}
+
+export async function findFeaturedProducts() {
+  const data = await prisma.product.findMany({
+    where: { isFeatured: true },
+    orderBy: { createdAt: "desc" },
+    take: 4,
+  });
+
+  return convertToPlainObject(data);
 }

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getUserById } from "@/lib/actions/user.actions";
+import { getUserById } from "@/lib/actions/user-actions";
 import UpdateUserForm from "./update-user-form";
 
 export const metadata = {

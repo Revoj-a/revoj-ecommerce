@@ -5,6 +5,8 @@ import { LATEST_PRODUCTS_LIMIT, PAGE_SIZE } from "../constants";
 import {
   createProductInDb,
   deleteProductById,
+  findAllCategories,
+  findFeaturedProducts,
   getAllProductsData,
   GetAllProductsParams,
   updateProductInDb,
@@ -49,14 +51,25 @@ export async function getAllProducts({
   limit = PAGE_SIZE,
   page,
   category,
+  price,
+  rating,
+  sort,
 }: GetAllProductsParams) {
   try {
-    return await getAllProductsData({
+    const result = await getAllProductsData({
       query,
       limit,
       page,
       category,
+      price,
+      rating,
+      sort,
     });
+
+    return {
+      data: convertToPlainObject(result.data),
+      totalPages: result.totalPages,
+    };
   } catch (error) {
     if (isRedirectError(error)) throw error;
     throw new Error(
@@ -153,4 +166,14 @@ export async function updateProduct(data: UpdateProductInput) {
         error instanceof Error ? error.message : "Failed to update product",
     };
   }
+}
+
+// Get all categories
+export async function getAllCategories() {
+  return findAllCategories();
+}
+
+// Get featured products
+export async function getFeaturedProducts() {
+  return findFeaturedProducts();
 }

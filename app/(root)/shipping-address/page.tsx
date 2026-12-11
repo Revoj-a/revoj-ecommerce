@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { getMyCart } from "@/lib/actions/cart-actions";
-import { getUserById } from "@/lib/actions/user.actions";
+import { getUserById } from "@/lib/actions/user-actions";
 import { redirect } from "next/navigation";
 import { ShippingAddress } from "@/lib/validators";
 import ShippingAddressForm from "./shipping-address-form";

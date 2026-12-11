@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getAllUsers, deleteUser } from "@/lib/actions/user.actions";
+import { getAllUsers, deleteUser } from "@/lib/actions/user-actions";
 import { formatId } from "@/lib/utils";
 import Link from "next/link";
 import DeleteDialog from "@/components/shared/delete-dialog";

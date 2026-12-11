@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { signInDefaultValues } from "@/lib/constants";
 import Link from "next/link";
 import { useActionState } from "react";
-import { signInWithCredentials } from "@/lib/actions/user.actions";
+import { signInWithCredentials } from "@/lib/actions/user-actions";
 import { Button } from "@/components/ui/button";
 
 interface SignInFormProps {

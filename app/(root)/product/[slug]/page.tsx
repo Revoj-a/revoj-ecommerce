@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { getProductBySlug } from "@/lib/actions/product.actions";
+import { getProductBySlug } from "@/lib/actions/product-actions";
 import { notFound } from "next/navigation";
 import { ProductImages, ProductPrice } from "@/components/shared/product";
 import AddToCart from "@/components/shared/product/add-to-cart";

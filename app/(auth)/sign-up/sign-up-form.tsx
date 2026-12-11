@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { signUpDefaultValues } from "@/lib/constants";
 import Link from "next/link";
 import { useActionState } from "react";
-import { signUpUser } from "@/lib/actions/user.actions";
+import { signUpUser } from "@/lib/actions/user-actions";
 import { Button } from "@/components/ui/button";
 import PasswordInputToggle from "@/components/password-input-toggle";
 import { ROUTES } from "@/lib/routes";
