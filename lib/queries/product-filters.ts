@@ -120,3 +120,30 @@ export function buildSearchUrl(
 
   return `${ROUTES.search ?? "/search"}?${new URLSearchParams(next).toString()}`;
 }
+
+export type SearchMetadataParams = {
+  q?: string;
+  category?: string;
+  price?: string;
+  rating?: string;
+};
+
+function hasActiveFilter(value?: string): value is string {
+  return Boolean(value && value !== "all" && value.trim() !== "");
+}
+
+export function buildSearchPageTitle({
+  q,
+  category,
+  price,
+  rating,
+}: SearchMetadataParams): string {
+  const parts: string[] = [];
+
+  if (hasActiveFilter(q)) parts.push(`Search: "${q.trim()}"`);
+  if (hasActiveFilter(category)) parts.push(`Category: ${category.trim()}`);
+  if (hasActiveFilter(price)) parts.push(`Price: ${price.trim()}`);
+  if (hasActiveFilter(rating)) parts.push(`Rating: ${rating.trim()}+`);
+
+  return parts.length > 0 ? parts.join(" . ") : "Search Products";
+}

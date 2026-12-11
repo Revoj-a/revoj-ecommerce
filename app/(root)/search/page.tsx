@@ -6,11 +6,28 @@ import {
 } from "@/lib/actions/product-actions";
 import { PRICE_FILTERS, RATING_FILTERS, SORT_ORDERS } from "@/lib/constants";
 import {
+  buildSearchPageTitle,
   buildSearchUrl,
   SearchQueryParams,
 } from "@/lib/queries/product-filters";
 import { ROUTES } from "@/lib/routes";
+import { Metadata } from "next";
 import Link from "next/link";
+
+export async function generateMetadata(props: {
+  searchParams: Promise<{
+    q?: string;
+    category?: string;
+    price?: string;
+    rating?: string;
+  }>;
+}): Promise<Metadata> {
+  const params = await props.searchParams;
+
+  return {
+    title: buildSearchPageTitle(params),
+  };
+}
 
 const SearchPage = async (props: {
   searchParams: Promise<{
