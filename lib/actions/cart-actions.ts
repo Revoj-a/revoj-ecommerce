@@ -47,6 +47,14 @@ export async function getMyCart() {
 
     return await fetchUserCart(userId, sessionCartId);
   } catch (error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "digest" in error &&
+      error.digest === "DYNAMIC_SERVER_USAGE"
+    ) {
+      throw error;
+    }
     console.error("Failed to get cart:", error);
     return undefined;
   }

@@ -7,6 +7,8 @@ import ShippingAddressForm from "./shipping-address-form";
 import CheckoutSteps from "@/components/shared/checkout-steps";
 import { ROUTES } from "@/lib/routes";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Shipping Address",
 };

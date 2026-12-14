@@ -20,6 +20,8 @@ import { formatCurrency } from "@/lib/utils";
 import PlaceOrderForm from "./place-order-form";
 import { ROUTES } from "@/lib/routes";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Place Order",
 };
