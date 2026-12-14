@@ -35,7 +35,7 @@ const ProductCard = ({ product }: Props) => {
         </Link>
         <div className="flex-between gap-4">
           <p className="text-xs text-muted-foreground">
-            {product.rating} Stars
+            {Number(product.rating)} Stars
           </p>
           {product.stock > 0 ? (
             <ProductPrice value={Number(product.price)} />
