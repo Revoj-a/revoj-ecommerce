@@ -184,3 +184,4 @@ export type PaymentResult = z.infer<typeof paymentResultSchema>;
 export type CreateProductInput = z.infer<typeof insertProductSchema>;
 export type UpdateProductInput = z.infer<typeof updateProductSchema>;
 export type UpdateUserFormValues = z.infer<typeof updateUserSchema>;
+export type CreateUpdateReviewInput = z.input<typeof insertReviewSchema>;
