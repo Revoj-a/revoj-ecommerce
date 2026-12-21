@@ -13,7 +13,7 @@ const Unauthorized = () => {
       <p className="text-muted-foreground">
         You do not have permission to access this page
       </p>
-      <Button asChild className="bg-black hover:bg-blue-950 text-white">
+      <Button asChild>
         <Link href={ROUTES.home}>Return Home</Link>
       </Button>
     </div>

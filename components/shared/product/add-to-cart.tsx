@@ -42,7 +42,6 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white bg-black hover:bg-gray-800 hover:text-white"
                 onClick={() => router.push(ROUTES.cart)}
               >
                 Go To Cart
@@ -70,7 +69,6 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
       <Button
         type="button"
         variant="outline"
-        className="bg-black hover:bg-blue-950 text-white"
         size="icon"
         disabled={isPending}
         onClick={handleRemoveFromCart}
@@ -85,7 +83,6 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
       <Button
         type="button"
         variant="outline"
-        className="bg-black hover:bg-blue-950 text-white"
         size="icon"
         disabled={isPending}
         onClick={handleAddToCart}
@@ -99,7 +96,7 @@ const AddToCart = ({ cart, item }: CartItemProps) => {
     </div>
   ) : (
     <Button
-      className="w-full bg-black hover:bg-blue-950 text-white"
+      className="w-full"
       type="button"
       disabled={isPending}
       onClick={handleAddToCart}

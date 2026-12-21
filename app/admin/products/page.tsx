@@ -38,21 +38,12 @@ const AdminProductsPage = async (props: {
             <div>
               Filtered by <i>&quot;{searchText}&quot;</i>{" "}
               <Link href={ROUTES.admin.products}>
-                <Button
-                  size="sm"
-                  className="bg-black hover:bg-blue-950 text-white"
-                >
-                  Remove Filter
-                </Button>
+                <Button size="sm">Remove Filter</Button>
               </Link>
             </div>
           )}
         </div>
-        <Button
-          asChild
-          variant="default"
-          className="bg-black hover:bg-blue-950 text-white"
-        >
+        <Button asChild variant="default">
           <Link href={ROUTES.admin.productCreate}>Create Product</Link>
         </Button>
       </div>
@@ -80,11 +71,7 @@ const AdminProductsPage = async (props: {
               <TableCell>{product.stock}</TableCell>
               <TableCell>{product.rating}</TableCell>
               <TableCell className="flex gap-1">
-                <Button
-                  asChild
-                  size="sm"
-                  className="bg-black hover:bg-blue-950 text-white"
-                >
+                <Button asChild size="sm">
                   <Link href={ROUTES.admin.productUpdate(product.id)}>
                     Edit
                   </Link>
