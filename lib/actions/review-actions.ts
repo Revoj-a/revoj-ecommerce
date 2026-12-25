@@ -1,7 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { upsertProductReview } from "../services/review-services";
+import {
+  GetProductReviewsInput,
+  listProductReviews,
+  upsertProductReview,
+} from "../services/review-services";
 import { CreateUpdateReviewInput } from "../validators";
 import { ROUTES } from "../routes";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
@@ -27,4 +31,10 @@ export async function createUpdateReview(data: CreateUpdateReviewInput) {
         error instanceof Error ? error.message : "Failed to update review",
     };
   }
+}
+
+// Get all reviews for a product
+export async function getReviews(input: GetProductReviewsInput) {
+  const data = await listProductReviews(input);
+  return { data };
 }

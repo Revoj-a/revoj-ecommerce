@@ -78,3 +78,25 @@ export async function upsertProductReview(data: CreateUpdateReviewInput) {
     isUpdate: Boolean(existingReview),
   };
 }
+
+export type GetProductReviewsInput = {
+  productId: string;
+};
+
+export async function listProductReviews({
+  productId,
+}: GetProductReviewsInput) {
+  return prisma.review.findMany({
+    where: { productId },
+    include: {
+      user: {
+        select: {
+          name: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}
