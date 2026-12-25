@@ -100,3 +100,19 @@ export async function listProductReviews({
     },
   });
 }
+
+export type GetUserProductReviewInput = GetProductReviewsInput & {
+  userId: string;
+};
+
+export async function findUserProductReview({
+  productId,
+  userId,
+}: GetUserProductReviewInput) {
+  return prisma.review.findFirst({
+    where: {
+      productId,
+      userId,
+    },
+  });
+}

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import {
+  findUserProductReview,
   GetProductReviewsInput,
   listProductReviews,
   upsertProductReview,
@@ -9,6 +10,7 @@ import {
 import { CreateUpdateReviewInput } from "../validators";
 import { ROUTES } from "../routes";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
+import { auth } from "@/auth";
 
 export async function createUpdateReview(data: CreateUpdateReviewInput) {
   try {
@@ -37,4 +39,18 @@ export async function createUpdateReview(data: CreateUpdateReviewInput) {
 export async function getReviews(input: GetProductReviewsInput) {
   const data = await listProductReviews(input);
   return { data };
+}
+
+// Get a review written by the current user
+export async function getReviewByProductId({
+  productId,
+}: GetProductReviewsInput) {
+  const session = await auth();
+  const userId = session?.user?.id;
+
+  if (!session || !userId) {
+    throw new Error("User is not authenticated");
+  }
+
+  return findUserProductReview({ productId, userId });
 }
