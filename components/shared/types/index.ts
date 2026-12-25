@@ -23,5 +23,6 @@ export type SerializedProduct = Omit<
   id?: string;
   price: string;
   rating: string;
+  numReviews: number;
   createdAt: string | Date;
 };

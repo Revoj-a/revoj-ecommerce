@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import ProductPrice from "./product-price";
 import { Product } from "../types";
 import { ROUTES } from "@/lib/routes";
+import Rating from "./rating";
 
 interface Props {
   product: Product;
@@ -34,9 +35,7 @@ const ProductCard = ({ product }: Props) => {
           </h2>
         </Link>
         <div className="flex-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            {Number(product.rating)} Stars
-          </p>
+          <Rating value={Number(product.rating)} />
           {product.stock > 0 ? (
             <ProductPrice value={Number(product.price)} />
           ) : (
