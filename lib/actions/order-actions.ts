@@ -19,6 +19,7 @@ import { convertToPlainObject } from "../utils";
 import { revalidatePath } from "next/cache";
 import { PAGE_SIZE } from "../constants";
 import { ROUTES } from "../routes";
+import { getPaymentProvider } from "../services/payment-service";
 
 // Create order and order items
 export async function createOrder() {
@@ -255,4 +256,23 @@ export async function deliverOrder(orderId: string) {
           : "Failed to update order deliver",
     };
   }
+}
+
+export async function createGcashPaymentSession(orderId: string) {
+  const session = await auth();
+  if (!session?.user?.id) throw new Error("User is not authenticated");
+
+  const order = await prisma.order.findFirst({
+    where: { id: orderId, userId: session.user.id },
+  });
+  if (!order) throw new Error("Order not found");
+  if (order.isPaid) throw new Error("Order is already paid");
+
+  const provider = getPaymentProvider();
+  return provider.createCheckoutSession({
+    orderId: order.id,
+    amountPhp: Number(order.totalPrice),
+    successUrl: `/order/${order.id}?payment=verifying`,
+    cancelUrl: `/order/${order.id}?payment=cancelled`,
+  });
 }
