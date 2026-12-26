@@ -42,12 +42,7 @@ const AdminOrdersPage = async (props: {
           <div>
             Filtered by <i>&quot;{searchText}&quot;</i>{" "}
             <Link href={ROUTES.admin.orders}>
-              <Button
-                size="sm"
-                className="bg-black hover:bg-blue-950 text-white"
-              >
-                Remove Filter
-              </Button>
+              <Button size="sm">Remove Filter</Button>
             </Link>
           </div>
         )}
@@ -85,11 +80,7 @@ const AdminOrdersPage = async (props: {
                     : "Not Delivered"}
                 </TableCell>
                 <TableCell>
-                  <Button
-                    asChild
-                    size="sm"
-                    className="bg-black hover:bg-blue-950 text-white"
-                  >
+                  <Button asChild size="sm">
                     <Link href={ROUTES.order.details(order.id)}>Details</Link>
                   </Button>
                   <DeleteDialog

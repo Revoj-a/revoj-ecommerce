@@ -50,7 +50,6 @@ const CartItemRow = ({ item }: CartItemRowProps) => {
         <Button
           disabled={isPending}
           variant="outline"
-          className="bg-black hover:bg-blue-950 text-white"
           type="button"
           onClick={() => handleUpdateQty("remove")}
         >
@@ -64,7 +63,6 @@ const CartItemRow = ({ item }: CartItemRowProps) => {
         <Button
           disabled={isPending}
           variant="outline"
-          className="bg-black hover:bg-blue-950 text-white"
           type="button"
           onClick={() => handleUpdateQty("add")}
         >

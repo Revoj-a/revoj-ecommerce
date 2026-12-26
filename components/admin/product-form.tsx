@@ -113,7 +113,7 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
                     <Input placeholder="Enter slug" {...field} />
                     <Button
                       type="button"
-                      className="bg-black hover:bg-blue-950 text-white px-4 py-1 mt-2"
+                      className="px-4 py-1 mt-2"
                       onClick={() => {
                         form.setValue(
                           "slug",
@@ -220,7 +220,7 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
             type="submit"
             size="lg"
             disabled={form.formState.isSubmitting}
-            className="bg-black hover:bg-blue-950 text-white button col-span-2 w-full"
+            className="button col-span-2 w-full"
           >
             {isPending ? "Submit" : `${type} Product`}
           </Button>

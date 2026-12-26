@@ -9,11 +9,7 @@ import { useFormStatus } from "react-dom";
 const PlaceOrderButton = () => {
   const { pending } = useFormStatus();
   return (
-    <Button
-      type="submit"
-      disabled={pending}
-      className="w-full bg-black hover:bg-blue-950 text-white"
-    >
+    <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
         <Loader className="w-4 h-4 animate-spin mr-2" />
       ) : (
