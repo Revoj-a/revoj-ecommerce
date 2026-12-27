@@ -27,7 +27,15 @@ const MockGcashCheckoutCard = ({
     startTransition(async () => {
       const res = await fetch("/api/webhooks/mock", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(process.env.NEXT_PUBLIC_MOCK_WEBHOOK_SECRET
+            ? {
+                "x-mock-webhook-secret":
+                  process.env.NEXT_PUBLIC_MOCK_WEBHOOK_SECRET,
+              }
+            : {}),
+        },
         body: JSON.stringify({ orderId, sessionId, status: "PAID" }),
       });
 
@@ -59,7 +67,7 @@ const MockGcashCheckoutCard = ({
           onClick={handleSimulatePaid}
           className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
         >
-          {isPending ? "Confirming..." : "Simulate Paid (Fire Webhook)"}
+          {isPending ? "Confirming payment..." : "Confirm GCash Payment"}
         </button>
         <button
           type="button"

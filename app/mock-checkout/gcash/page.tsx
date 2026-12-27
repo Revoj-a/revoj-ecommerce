@@ -21,7 +21,7 @@ const MockGcashPage = async ({ searchParams }: MockGcashPageProps) => {
   if (!orderId || !sessionId || Number.isNaN(amountPhp)) {
     return (
       <main className="mx-auto max-w-md p-6">
-        <p className="text-sm text-red-600">Invalid mock checkout session.</p>
+        <p className="text-sm text-red-600">Invalid checkout.</p>
       </main>
     );
   }
