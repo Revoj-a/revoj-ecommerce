@@ -272,7 +272,7 @@ export async function createGcashPaymentSession(orderId: string) {
   return provider.createCheckoutSession({
     orderId: order.id,
     amountPhp: Number(order.totalPrice),
-    successUrl: `/order/${order.id}?payment=verifying`,
+    successUrl: `/order/${order.id}/success`,
     cancelUrl: `/order/${order.id}?payment=cancelled`,
   });
 }
