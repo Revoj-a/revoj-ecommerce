@@ -1,6 +1,7 @@
 import { prisma } from "@/db/prisma";
 import { mockWebhookSchema } from "@/lib/validators";
 import { NextResponse } from "next/server";
+import z from "zod";
 
 export async function POST(req: Request) {
   // Sandbox guard: for setting MOCK_WEBHOOK_SECRET
@@ -25,7 +26,10 @@ export async function POST(req: Request) {
   const parsed = mockWebhookSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Invalid webhook payload", details: parsed.error.flatten() },
+      {
+        error: "Invalid webhook payload",
+        details: z.flattenError(parsed.error),
+      },
       { status: 400 },
     );
   }
