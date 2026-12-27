@@ -180,6 +180,13 @@ export type Review = z.infer<typeof insertReviewSchema> & {
   user?: { name: string };
 };
 
+// Webhook schema
+export const mockWebhookSchema = z.object({
+  orderId: z.string().min(1, "orderId is required"),
+  sessionId: z.string().min(1, "sessionId is required"),
+  status: z.enum(["PAID", "FAILED"]),
+});
+
 export type PaymentResult = z.infer<typeof paymentResultSchema>;
 export type CreateProductInput = z.infer<typeof insertProductSchema>;
 export type UpdateProductInput = z.infer<typeof updateProductSchema>;

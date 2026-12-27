@@ -24,6 +24,7 @@ import {
   deliverOrder,
 } from "@/lib/actions/order-actions";
 import OrderStatusActionButton from "@/components/shared/order/order-status-action-button";
+import GcashCheckoutButton from "@/components/order/gcash-checkout-button";
 
 interface OrderDetailsProps {
   order: Order;
@@ -170,6 +171,11 @@ const OrderDetailsTable = ({
                   </PayPalScriptProvider>
                 </div>
               )}
+              {/* GCash Payment / PayMongo (Sandbox or Live via PaymentProviderAdapter) */}
+              {!isPaid &&
+                (paymentMethod === "GCash" || paymentMethod === "PayMongo") && (
+                  <GcashCheckoutButton orderId={id} />
+                )}
               {/* Cash on Delivery */}
               {isAdmin && !isPaid && paymentMethod === "CashOnDelivery" && (
                 <OrderStatusActionButton
